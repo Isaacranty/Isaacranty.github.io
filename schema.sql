@@ -158,6 +158,27 @@ create policy "Insert contact"      on public.contact_messages for insert with c
 create policy "Insert feedback"     on public.feedback         for insert with check (true);
 
 -- ═══════════════════════════
+--  SPONSORSHIPS & AD BROADCASTS
+-- ═══════════════════════════
+create table if not exists public.sponsorships (
+  id            uuid primary key default uuid_generate_v4(),
+  company       text not null,
+  contact_email text not null,
+  ad_title      text not null,
+  ad_link       text not null,
+  banner_url    text,
+  ad_type       text default 'banner',
+  message       text,
+  budget        text,
+  status        text default 'approved',
+  created_at    timestamptz default now()
+);
+
+alter table public.sponsorships enable row level security;
+create policy "Public read sponsorships" on public.sponsorships for select using (true);
+create policy "Public insert sponsorships" on public.sponsorships for insert with check (true);
+
+-- ═══════════════════════════
 --  VIEW: posts with reaction counts
 -- ═══════════════════════════
 create or replace view public.posts_with_reactions as

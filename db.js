@@ -326,6 +326,48 @@ const DB = {
     catch (e) { console.warn('DB sendFeedback failed', e.message); const f = lsGet('kirengaFeedbacks', []); f.unshift({ ...row, date: new Date().toLocaleString() }); lsSet('kirengaFeedbacks', f); return true; }
   },
 
+  /* ── SPONSORSHIPS & BROADCASTS ──────────────────────── */
+  async sendSponsorship(data) {
+    const row = {
+      company: data.company,
+      contact_email: data.email,
+      ad_title: data.title,
+      ad_link: data.link,
+      banner_url: data.bannerUrl || null,
+      ad_type: data.type || 'broadcast',
+      message: data.message || '',
+      budget: data.budget || 'UGX 50,000',
+      status: 'approved'
+    };
+    if (!DB_READY) {
+      const s = lsGet('kirengaSponsorships', []);
+      s.unshift({ ...row, id: Date.now().toString(36), date: new Date().toLocaleString() });
+      lsSet('kirengaSponsorships', s);
+      return true;
+    }
+    try {
+      await SB.post('sponsorships', row);
+      return true;
+    } catch (e) {
+      console.warn('DB sendSponsorship failed', e.message);
+      const s = lsGet('kirengaSponsorships', []);
+      s.unshift({ ...row, id: Date.now().toString(36), date: new Date().toLocaleString() });
+      lsSet('kirengaSponsorships', s);
+      return true;
+    }
+  },
+
+  async getSponsorships() {
+    if (!DB_READY) return lsGet('kirengaSponsorships', []);
+    try {
+      const rows = await SB.get('sponsorships', 'order=created_at.desc&limit=50');
+      return rows;
+    } catch (e) {
+      console.warn('DB getSponsorships failed', e.message);
+      return lsGet('kirengaSponsorships', []);
+    }
+  },
+
   /* ── MEDIA ─────────────────────────────────────────── */
   async saveMedia(userId, file) {
     if (!DB_READY) return true;

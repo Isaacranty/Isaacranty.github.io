@@ -1449,6 +1449,82 @@ function closeChat() {
   win.classList.remove('open');
 }
 
+/* ════════════════════════════════════════════════════
+   ADVERTISER PORTAL & BROADCAST LOGIC
+════════════════════════════════════════════════════ */
+let selectedAdType = 'ticker';
+let selectedAdPrice = 'UGX 30,000';
+
+function openAdvertiseModal() {
+  const modal = document.getElementById('advertise-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdvertiseModal() {
+  const modal = document.getElementById('advertise-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function selectAdPackage(el, type, price) {
+  document.querySelectorAll('.ad-package-card').forEach(card => card.classList.remove('active'));
+  el.classList.add('active');
+  selectedAdType = type;
+  selectedAdPrice = price;
+}
+
+async function submitSponsorship(e) {
+  e.preventDefault();
+  const company = document.getElementById('ad-company').value.trim();
+  const email = document.getElementById('ad-email').value.trim();
+  const title = document.getElementById('ad-title').value.trim();
+  const link = document.getElementById('ad-link').value.trim();
+  const bannerUrl = document.getElementById('ad-banner-url').value.trim();
+  const message = document.getElementById('ad-message').value.trim();
+
+  if (!company || !email || !title || !link) {
+    showAlert('advertise-alert', '⚠️ Please fill in all required fields.', 'error');
+    return;
+  }
+
+  const payload = {
+    company, email, title, link, bannerUrl,
+    type: selectedAdType, budget: selectedAdPrice, message
+  };
+
+  await DB.sendSponsorship(payload);
+  showAlert('advertise-alert', '🎉 Campaign submitted! Live broadcast active.');
+  showToast('📢 Sponsored broadcast published!', 'success');
+
+  // Instantly update top ticker and footer ad
+  const ticker = document.querySelector('#advertiser-broadcast-ticker .ticker-content');
+  if (ticker) {
+    ticker.innerHTML = `<span class="ticker-badge">📢 SPONSORED</span><span><strong>${escapeHTML(company)}:</strong> ${escapeHTML(title)} <a href="${escapeHTML(link)}" target="_blank" rel="noopener">Visit →</a></span>`;
+  }
+  const footerText = document.getElementById('footer-ad-text');
+  if (footerText) {
+    footerText.innerHTML = `<strong>${escapeHTML(company)}:</strong> <a href="${escapeHTML(link)}" target="_blank" style="color:var(--blue)">${escapeHTML(title)} →</a>`;
+  }
+
+  setTimeout(() => {
+    closeAdvertiseModal();
+    document.getElementById('advertise-form').reset();
+  }, 2000);
+}
+
+async function loadApprovedBroadcasts() {
+  const sponsorships = await DB.getSponsorships();
+  if (!sponsorships || !sponsorships.length) return;
+  const active = sponsorships[0];
+  const ticker = document.querySelector('#advertiser-broadcast-ticker .ticker-content');
+  if (ticker && active) {
+    ticker.innerHTML = `<span class="ticker-badge">📢 SPONSORED</span><span><strong>${escapeHTML(active.company)}:</strong> ${escapeHTML(active.ad_title || active.title)} <a href="${escapeHTML(active.ad_link || active.link)}" target="_blank" rel="noopener">Visit →</a></span>`;
+  }
+}
+
 /* ── History persistence ─────────────────────────── */
 function saveChatHistory() {
   try {
@@ -1530,6 +1606,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initPWA();
   initMobileNav();
   initActiveNav();
+  loadApprovedBroadcasts();
   setupDragDrop();
   setupMediaDragDrop();
   setupCharCounters();

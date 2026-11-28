@@ -77,9 +77,17 @@
   }
   </script>
 
+  <!-- ══ GOOGLE ADSENSE SCRIPT ══ -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <div id="reading-progress-bar"></div>
+<div id="advertiser-broadcast-ticker">
+  <div class="ticker-content">
+    <span class="ticker-badge">📢 BROADCAST</span>
+    <span>Sponsor your business or announcement here! Target developers & readers across Uganda and global tech. <a href="javascript:void(0)" onclick="openAdvertiseModal()">Advertise / Broadcast Now →</a></span>
+  </div>
+</div>
 <!-- ══ SKIP TO CONTENT (Accessibility) ══ -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -101,6 +109,7 @@
       </span>
     </div>
     <div class="top-bar-right">
+      <a href="javascript:void(0)" onclick="openAdvertiseModal()" class="top-bar-badge" style="background:#f59e0b;color:#1e1b4b;font-weight:700;text-decoration:none">📢 Advertise / Broadcast</a>
       <span class="top-bar-badge">🔒 HTTPS Secured</span>
       <span class="top-bar-badge">✅ GDPR Compliant</span>
       <span class="top-bar-badge">🇺🇬 Made in Uganda</span>
@@ -2089,6 +2098,82 @@ _donateStyle.textContent = `
 `;
 document.head.appendChild(_donateStyle);
 </script>
+
+<!-- ══ STICKY FOOTER AD ══ -->
+<div id="sticky-footer-ad">
+  <div style="display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:600">
+    <span style="background:#f59e0b;color:#1e1b4b;padding:2px 8px;border-radius:4px;font-size:.68rem;font-weight:800">SPONSORED</span>
+    <span id="footer-ad-text">🚀 Grow your business on Kirenga Blog — Reach thousands of readers daily!</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="btn btn-sm btn-primary" onclick="openAdvertiseModal()" style="font-size:.78rem;padding:4px 12px">Advertise Here</button>
+    <button class="ad-close" onclick="document.getElementById('sticky-footer-ad').style.display='none'">✕</button>
+  </div>
+</div>
+
+<!-- ══ ADVERTISER SELF-SERVICE PORTAL MODAL ══ -->
+<div id="advertise-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Advertise with Kirenga Blog" hidden>
+  <div class="modal-box" style="max-width:560px">
+    <button class="modal-close" onclick="closeAdvertiseModal()" aria-label="Close">✕</button>
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:2.8rem;margin-bottom:6px">📢</div>
+      <h2 style="margin-bottom:4px">Advertise & Broadcast</h2>
+      <p style="color:var(--muted);font-size:.88rem">Broadcast your products, announcements, or services directly to Kirenga Blog's readers.</p>
+    </div>
+
+    <!-- Pricing Package Selector -->
+    <div class="ad-pricing-grid">
+      <div class="ad-package-card active" onclick="selectAdPackage(this, 'ticker', 'UGX 30,000')">
+        <div class="ad-package-title">Live Ticker</div>
+        <div class="ad-package-price">30,000</div>
+        <div style="font-size:.7rem;color:var(--muted)">Top bar announcement</div>
+      </div>
+      <div class="ad-package-card" onclick="selectAdPackage(this, 'banner', 'UGX 50,000')">
+        <div class="ad-package-title">In-Feed Banner</div>
+        <div class="ad-package-price">50,000</div>
+        <div style="font-size:.7rem;color:var(--muted)">Inline image & link</div>
+      </div>
+      <div class="ad-package-card" onclick="selectAdPackage(this, 'sponsor_post', 'UGX 100,000')">
+        <div class="ad-package-title">Sponsor Post</div>
+        <div class="ad-package-price">100,000</div>
+        <div style="font-size:.7rem;color:var(--muted)">Featured article spot</div>
+      </div>
+    </div>
+
+    <form id="advertise-form" onsubmit="submitSponsorship(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group">
+          <label for="ad-company">Company / Name *</label>
+          <input type="text" id="ad-company" placeholder="e.g. Acme Tech Ltd" required>
+        </div>
+        <div class="form-group">
+          <label for="ad-email">Email Address *</label>
+          <input type="email" id="ad-email" placeholder="name@company.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ad-title">Ad / Broadcast Title *</label>
+        <input type="text" id="ad-title" placeholder="e.g. 🔥 Get 50% off Web Hosting this week!" required>
+      </div>
+      <div class="form-group">
+        <label for="ad-link">Destination Website Link *</label>
+        <input type="url" id="ad-link" placeholder="https://yourwebsite.com" required>
+      </div>
+      <div class="form-group">
+        <label for="ad-banner-url">Banner Image URL <small style="color:var(--muted)">(optional)</small></label>
+        <input type="url" id="ad-banner-url" placeholder="https://example.com/banner.jpg">
+      </div>
+      <div class="form-group">
+        <label for="ad-message">Broadcast Message / Notes</label>
+        <textarea id="ad-message" rows="2" placeholder="Tell us about your campaign goals..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px">🚀 Submit & Broadcast Campaign</button>
+    </form>
+    <div id="advertise-alert" class="alert" role="alert"></div>
+  </div>
+</div>
+
 <div id="toast-container"></div>
 <script src="db.js"></script>
 <script src="app.js"></script>

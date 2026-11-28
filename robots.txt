@@ -1,0 +1,5 @@
+# Robots.txt for Kirenga Blog
+User-agent: *
+Allow: /
+
+Sitemap: https://kirengablog.co.ug/sitemap.xml
