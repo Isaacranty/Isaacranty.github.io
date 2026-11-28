@@ -73,6 +73,105 @@ function showAlert(id, msg, type = 'success') {
   clearTimeout(el._t);
   el._t = setTimeout(() => { el.className = 'alert'; }, 5000);
 }
+
+/* ── Toast Notifications System ───────────────────── */
+function showToast(msg, type = 'info', duration = 3500) {
+  let container = document.getElementById('toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  const icon = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${icon}</span><span>${escapeHTML(msg)}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('toast-out');
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+/* ── Reading Progress Bar ─────────────────────────── */
+function initReadingProgressBar() {
+  const bar = document.getElementById('reading-progress-bar');
+  if (!bar) return;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (y / max) * 100 : 0;
+    bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+  }, { passive: true });
+}
+
+/* ── Reading Time Calculator ──────────────────────── */
+function calcReadingTime(text) {
+  const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.ceil(words / 200));
+  return `${mins} min read`;
+}
+
+/* ── Markdown Parser ──────────────────────────────── */
+function parseMarkdown(text) {
+  if (!text) return '';
+  let html = escapeHTML(text);
+  html = html.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+  html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+  html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  html = html.replace(/^&gt; (.*$)/gim, '<blockquote>$1</blockquote>');
+  return html.split('\n\n').map(p => p.startsWith('<') ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+/* ── PWA & Offline Support ────────────────────────── */
+let deferredInstallPrompt = null;
+function initPWA() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[PWA] Service Worker active:', reg.scope))
+      .catch(err => console.warn('[PWA] Service Worker failed:', err));
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    showPWAInstallBanner();
+  });
+}
+
+function showPWAInstallBanner() {
+  if (document.getElementById('pwa-install-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'pwa-install-banner';
+  banner.innerHTML = `
+    <span>📱 Install Kirenga Blog app on your home screen!</span>
+    <button class="btn-primary" onclick="triggerPWAInstall()">Install</button>
+    <button class="btn-close" onclick="this.parentElement.remove()">✕</button>
+  `;
+  document.body.appendChild(banner);
+}
+
+function triggerPWAInstall() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then((choice) => {
+    if (choice.outcome === 'accepted') {
+      showToast('🎉 App installed successfully!', 'success');
+    }
+    deferredInstallPrompt = null;
+    document.getElementById('pwa-install-banner')?.remove();
+  });
+}
+
+/* ── Bookmarks Handler ────────────────────────────── */
+function handleBookmark(postId) {
+  const isBookmarked = DB.toggleBookmark(postId);
+  showToast(isBookmarked ? '🔖 Saved to bookmarks!' : 'Removed from bookmarks', isBookmarked ? 'success' : 'info');
+  renderPosts();
+}
 function formatDate(iso) { return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
 function timeAgo(iso) {
   const s = Math.floor((Date.now() - new Date(iso)) / 1000);
@@ -590,31 +689,53 @@ async function savePosts() { try { localStorage.setItem('kirengaBlogPosts', JSON
 function getSortedFilteredPosts() {
   let list = [...posts];
   if (currentFilter) {
-    const f = currentFilter.toLowerCase();
-    list = list.filter(p =>
-      p.title.toLowerCase().includes(f) ||
-      p.content.toLowerCase().includes(f) ||
-      p.category.toLowerCase().includes(f) ||
-      (p.tags || []).some(t => t.toLowerCase().includes(f))
-    );
+    if (currentFilter === '__bookmarks__') {
+      list = list.filter(p => DB.isBookmarked(p.id));
+    } else {
+      const f = currentFilter.toLowerCase();
+      list = list.filter(p =>
+        p.title.toLowerCase().includes(f) ||
+        p.content.toLowerCase().includes(f) ||
+        p.category.toLowerCase().includes(f) ||
+        (p.tags || []).some(t => t.toLowerCase().includes(f))
+      );
+    }
   }
   if (currentSort === 'oldest') list.reverse();
   else if (currentSort === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
   else if (currentSort === 'popular') list.sort((a, b) => totalReactions(b) - totalReactions(a));
+  else if (currentSort === 'trending') list.sort((a, b) => ((b.views || 0) + totalReactions(b) * 2) - ((a.views || 0) + totalReactions(a) * 2));
   return list;
+}
+
+function sharePost(title) {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: title || 'Kirenga Blog Post', url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url).then(() => showToast('🔗 Post link copied to clipboard!', 'success'));
+  }
+}
+
+function filterBookmarks() {
+  currentFilter = '__bookmarks__';
+  renderPosts();
+  showToast('🔖 Showing saved bookmarks', 'info');
 }
 
 function renderPosts() {
   const container = document.getElementById('posts-container'); if (!container) return;
   const list = getSortedFilteredPosts();
   if (!list.length) {
-    container.innerHTML = `<div class="empty-state"><div class="empty-icon">${currentFilter ? '🔎' : '📝'}</div><p>${currentFilter ? `No posts match "<strong>${escapeHTML(currentFilter)}</strong>".` : 'No posts yet — write your first one below!'}</p>${currentFilter ? `<button class="btn btn-outline btn-sm" onclick="clearSearch()" style="margin-top:12px">✕ Clear</button>` : ''}</div>`;
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">${currentFilter ? '🔎' : '📝'}</div><p>${currentFilter === '__bookmarks__' ? 'No saved bookmarks yet! Click 🔖 on any post to save it.' : currentFilter ? `No posts match "<strong>${escapeHTML(currentFilter)}</strong>".` : 'No posts yet — write your first one below!'}</p>${currentFilter ? `<button class="btn btn-outline btn-sm" onclick="clearSearch()" style="margin-top:12px">✕ Clear filter</button>` : ''}</div>`;
     return;
   }
   container.innerHTML = list.map((post, i) => {
     const realIdx = posts.indexOf(post);
     const tags = (post.tags || []).map(t => `<span class="post-tag" onclick="filterByTag('${escapeHTML(t)}')">#${escapeHTML(t)}</span>`).join('');
     const commentCount = (post.comments || []).length;
+    const isSaved = DB.isBookmarked(post.id);
+    const views = post.views || 0;
     const gateHTML = currentUser ? '' : `<div class="post-gate"><p>🔒 <strong>Sign in to read the full post</strong>, comment and react.</p><div class="gate-btns"><button class="btn btn-sm btn-primary" onclick="showAuth('login')">Log in</button><button class="btn btn-sm btn-outline" onclick="showAuth('signup')">Sign up</button></div></div>`;
     const reactBtns = REACTIONS.map(r => {
       const count = (post.reactions || {})[r.key] || 0;
@@ -622,8 +743,19 @@ function renderPosts() {
       return `<button class="reaction-btn${mine ? ' active' : ''}" onclick="reactToPost(${realIdx},'${r.key}')" title="${r.label}">${r.emoji}<span class="reaction-count">${count || ''}</span></button>`;
     }).join('');
     return `<article class="post" style="animation-delay:${i * 0.05}s">
-      <div class="post-header"><h3 class="post-title" onclick="openModal(${realIdx})">${escapeHTML(post.title)}</h3><span class="badge">${escapeHTML(post.category)}</span></div>
-      <p class="post-meta"><span>📅 ${escapeHTML(post.date)}</span><span class="post-meta-divider">•</span><span>⏱ ${readingTime(post.content)}</span><span class="post-meta-divider">•</span><span>💬 ${commentCount}</span></p>
+      <div class="post-header">
+        <h3 class="post-title" onclick="openModal(${realIdx})">${escapeHTML(post.title)}</h3>
+        <span class="badge">${escapeHTML(post.category)}</span>
+      </div>
+      <p class="post-meta">
+        <span>📅 ${escapeHTML(post.date)}</span>
+        <span class="post-meta-divider">•</span>
+        <span>⏱ ${readingTime(post.content)}</span>
+        <span class="post-meta-divider">•</span>
+        <span>👁 ${views} views</span>
+        <span class="post-meta-divider">•</span>
+        <span>💬 ${commentCount}</span>
+      </p>
       <p class="post-preview">${escapeHTML(post.content)}</p>
       ${gateHTML}
       ${post.image ? `<img src="${post.image}" alt="Post photo" loading="lazy">` : ''}
@@ -631,7 +763,8 @@ function renderPosts() {
       <div class="post-reactions-row">${reactBtns}</div>
       <div class="post-actions">
         <button class="btn btn-sm btn-outline" onclick="openModal(${realIdx})">📖 Read more</button>
-        <button class="btn btn-sm btn-outline" onclick="openModal(${realIdx},true)">💬 Comment</button>
+        <button class="bookmark-btn${isSaved ? ' active' : ''}" onclick="handleBookmark('${post.id}')">🔖 ${isSaved ? 'Saved' : 'Save'}</button>
+        <button class="btn btn-sm btn-outline" onclick="sharePost('${escapeHTML(post.title)}')">🔗 Share</button>
         <button class="btn btn-danger" onclick="deletePost(${realIdx})">🗑 Delete</button>
       </div>
     </article>`;
@@ -708,19 +841,28 @@ function setupCharCounters() {
 /* ════════════════════════════════════════════════════
    POST MODAL
 ════════════════════════════════════════════════════ */
-function openModal(index, focusComment = false) {
+async function openModal(index, focusComment = false) {
   const post = posts[index]; if (!post) return;
   openModalIndex = index;
+
+  // Track post views
+  if (post.id) {
+    post.views = await DB.incrementViews(post.id, post.views || 0);
+  }
+
   const tags = (post.tags || []).map(t => `<span class="post-tag" style="cursor:default">#${escapeHTML(t)}</span>`).join('');
+  const formattedBody = parseMarkdown(post.content);
+
   document.getElementById('modal-content').innerHTML = `
     ${post.image ? `<img src="${post.image}" alt="Post photo" class="modal-post-img">` : ''}
     <h2 class="modal-post-title" id="modal-title">${escapeHTML(post.title)}</h2>
     <div class="modal-post-meta">
       <span>📅 ${escapeHTML(post.date)}</span><span>•</span>
       <span>${escapeHTML(post.category)}</span><span>•</span>
-      <span>⏱ ${readingTime(post.content)}</span>
+      <span>⏱ ${readingTime(post.content)}</span><span>•</span>
+      <span>👁 ${post.views || 1} views</span>
     </div>
-    <p class="modal-post-body">${escapeHTML(post.content)}</p>
+    <div class="modal-post-body markdown-body">${formattedBody}</div>
     ${tags ? `<div class="post-tags" style="margin-top:16px">${tags}</div>` : ''}`;
   refreshReactionsBar(index); renderComments(index); updateCommentUI();
   const modal = document.getElementById('post-modal'); modal.hidden = false; document.body.style.overflow = 'hidden';
@@ -1384,6 +1526,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   updateMemberCount();
   initScrollEffects();
+  initReadingProgressBar();
+  initPWA();
   initMobileNav();
   initActiveNav();
   setupDragDrop();

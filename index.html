@@ -38,6 +38,7 @@
   <meta name="twitter:creator"     content="@isaacranty">
 
   <!-- ══ PWA / THEME ══ -->
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1a73e8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,6 +79,7 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
+<div id="reading-progress-bar"></div>
 <!-- ══ SKIP TO CONTENT (Accessibility) ══ -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -2087,6 +2089,9 @@ _donateStyle.textContent = `
 `;
 document.head.appendChild(_donateStyle);
 </script>
+<div id="toast-container"></div>
+<script src="db.js"></script>
+<script src="app.js"></script>
 <script src="db-firebase-1.js"></script>
 <script src="features-email-notifications.js"></script>
 <script src="features-all-optional.js"></script>

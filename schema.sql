@@ -35,9 +35,13 @@ create table if not exists public.posts (
   image       text,
   author_id   uuid references public.users(id) on delete set null,
   author_name text,
+  views       int default 0,
   created_at  timestamptz default now(),
   updated_at  timestamptz default now()
 );
+
+-- Migration if table already exists
+alter table public.posts add column if not exists views int default 0;
 
 -- ═══════════════════════════
 --  REACTIONS TABLE

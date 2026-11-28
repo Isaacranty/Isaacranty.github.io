@@ -2294,3 +2294,253 @@ footer { border-top: 3px solid rgba(255,255,255,.04); }
   .mod-tabs { gap: 4px; }
   .mod-tab { font-size: .76rem; padding: 6px 10px; }
 }
+
+/* ══════════════════════════════════════════
+   READING PROGRESS BAR (Top Scroll Indicator)
+══════════════════════════════════════════ */
+#reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1a73e8, #34a853, #fbbc05);
+  width: 0%;
+  z-index: 999999;
+  transition: width 0.1s ease-out;
+  box-shadow: 0 0 10px rgba(26, 115, 232, 0.5);
+}
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATIONS SYSTEM
+══════════════════════════════════════════ */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  border-left: 5px solid var(--blue);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.toast.toast-success { border-left-color: #34a853; }
+.toast.toast-error { border-left-color: #ea4335; }
+.toast.toast-info { border-left-color: #1a73e8; }
+.toast.toast-out { animation: toastOut 0.3s forwards; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(20px) scale(0.9); }
+}
+
+/* ══════════════════════════════════════════
+   SKELETON LOADING ANIMATION
+══════════════════════════════════════════ */
+.skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.skeleton-box {
+  background: var(--surface-2);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-box::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: skeletonShimmer 1.5s infinite;
+}
+[data-theme="dark"] .skeleton-box::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+@keyframes skeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ══════════════════════════════════════════
+   MARKDOWN EDITOR & PREVIEW BODY
+══════════════════════════════════════════ */
+.markdown-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+.markdown-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.markdown-btn:hover {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.markdown-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 120px;
+  margin-top: 10px;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-family: 'Playfair Display', serif;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  color: var(--text-1);
+}
+.markdown-body blockquote {
+  border-left: 4px solid var(--blue);
+  padding-left: 16px;
+  margin: 16px 0;
+  font-style: italic;
+  color: var(--text-2);
+  background: var(--surface-2);
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+}
+.markdown-body pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 14px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: .88rem;
+  margin: 14px 0;
+}
+.markdown-body code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: .9em;
+  color: var(--blue);
+}
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* ══════════════════════════════════════════
+   BOOKMARKS & VIEW COUNTER
+══════════════════════════════════════════ */
+.bookmark-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition);
+}
+.bookmark-btn:hover, .bookmark-btn.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #d97706;
+}
+[data-theme="dark"] .bookmark-btn:hover, [data-theme="dark"] .bookmark-btn.active {
+  background: #2d2010;
+  border-color: #b45309;
+  color: #fbbf24;
+}
+
+.view-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .78rem;
+  color: var(--text-2);
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════
+   PWA INSTALL BANNER
+══════════════════════════════════════════ */
+#pwa-install-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 99999;
+  background: var(--surface);
+  border: 1px solid var(--blue);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  padding: 14px 18px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DM Sans', sans-serif;
+  max-width: 360px;
+  animation: toastIn 0.4s ease-out;
+}
+#pwa-install-banner .btn-primary {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#pwa-install-banner .btn-close {
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+

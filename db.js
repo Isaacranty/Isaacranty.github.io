@@ -122,6 +122,7 @@ function normalisePost(row) {
     image:       row.image || null,
     authorName:  row.author_name || 'Anonymous',
     authorId:    row.author_id || null,
+    views:       row.views || 0,
     reactions:   row.reaction_counts || {},
     myReactions: {},
     comments:    [],
@@ -174,6 +175,44 @@ const DB = {
     if (!DB_READY) { lsSet('kirengaBlogPosts', lsGet('kirengaBlogPosts', []).filter(p => p.id !== id)); return true; }
     try { await SB.delete('posts', { id }); return true; }
     catch (e) { console.warn('DB deletePost failed', e.message); return false; }
+  },
+
+  async incrementViews(id, currentViews = 0) {
+    const newViews = (currentViews || 0) + 1;
+    if (!DB_READY) {
+      const posts = lsGet('kirengaBlogPosts', []);
+      const p = posts.find(x => x.id === id);
+      if (p) { p.views = (p.views || 0) + 1; lsSet('kirengaBlogPosts', posts); }
+      return newViews;
+    }
+    try {
+      await SB.patch('posts', { id }, { views: newViews });
+      return newViews;
+    } catch (e) {
+      console.warn('DB incrementViews failed', e.message);
+      return newViews;
+    }
+  },
+
+  /* ── BOOKMARKS ─────────────────────────────────────── */
+  getBookmarks() {
+    return lsGet('kirengaBookmarks', []);
+  },
+
+  isBookmarked(id) {
+    const b = lsGet('kirengaBookmarks', []);
+    return b.includes(id);
+  },
+
+  toggleBookmark(id) {
+    let b = lsGet('kirengaBookmarks', []);
+    if (b.includes(id)) {
+      b = b.filter(x => x !== id);
+    } else {
+      b.push(id);
+    }
+    lsSet('kirengaBookmarks', b);
+    return b.includes(id);
   },
 
   /* ── USERS ─────────────────────────────────────────── */
