@@ -79,6 +79,13 @@
 
   <!-- ══ GOOGLE ADSENSE SCRIPT ══ -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  <script>
+    window.closeDiscount = window.closeDiscount || function() {
+      const p = document.getElementById('discount-popup'); if (p) p.hidden = true;
+      const o = document.getElementById('discount-overlay'); if (o) o.hidden = true;
+      document.body.style.overflow = '';
+    };
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <div id="reading-progress-bar"></div>
