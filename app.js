@@ -848,6 +848,9 @@ async function openModal(index, focusComment = false) {
   const post = posts[index]; if (!post) return;
   openModalIndex = index;
 
+  // Dynamically update OpenGraph social card meta tags
+  updateOpenGraph(post.title, post.content, post.image);
+
   // Track post views
   if (post.id) {
     post.views = await DB.incrementViews(post.id, post.views || 0);
@@ -1528,6 +1531,115 @@ async function loadApprovedBroadcasts() {
   }
 }
 
+/* ════════════════════════════════════════════════════
+   DYNAMIC OPENGRAPH & META TAGS
+════════════════════════════════════════════════════ */
+function updateOpenGraph(title, description, image) {
+  if (title) {
+    document.title = `${title} — Kirenga Blog`;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = title;
+  }
+  if (description) {
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.content = description.slice(0, 160);
+  }
+  if (image) {
+    const ogImg = document.querySelector('meta[property="og:image"]');
+    if (ogImg) ogImg.content = image;
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   FULL DATABASE BACKUP & RESTORE
+════════════════════════════════════════════════════ */
+async function exportFullDatabase() {
+  const backup = {
+    version: '3.0',
+    date: new Date().toISOString(),
+    posts: await DB.getPosts(),
+    bookmarks: DB.getBookmarks(),
+    sponsorships: await DB.getSponsorships(),
+    settings: load('kirengaSettings', {})
+  };
+  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backup, null, 2));
+  const link = document.createElement('a');
+  link.href = dataStr;
+  link.download = `kirenga-blog-backup-${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  showToast('📦 Full database backup downloaded!', 'success');
+}
+
+function importFullDatabase(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.posts && Array.isArray(data.posts)) {
+        for (const post of data.posts) {
+          await DB.createPost(post);
+        }
+      }
+      showToast('🎉 Database restored successfully!', 'success');
+      setTimeout(() => location.reload(), 1500);
+    } catch (err) {
+      showToast('⚠️ Invalid backup file format', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ════════════════════════════════════════════════════
+   RSS XML FEED BUILDER & DOWNLOADER
+════════════════════════════════════════════════════ */
+async function downloadRSSFeed() {
+  const allPosts = await DB.getPosts();
+  let xml = `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n<channel>\n`;
+  xml += `<title>Kirenga Blog — Notes, Ideas &amp; Reflections</title>\n`;
+  xml += `<link>https://kirengablog.co.ug/</link>\n`;
+  xml += `<description>Coding tips, daily notes, ideas and photos by Kirenga Isaac.</description>\n`;
+  allPosts.forEach(p => {
+    xml += `  <item>\n`;
+    xml += `    <title>${escapeHTML(p.title)}</title>\n`;
+    xml += `    <description>${escapeHTML(p.content?.slice(0, 300))}</description>\n`;
+    xml += `    <category>${escapeHTML(p.category)}</category>\n`;
+    xml += `    <pubDate>${new Date(p.iso || Date.now()).toUTCString()}</pubDate>\n`;
+    xml += `  </item>\n`;
+  });
+  xml += `</channel>\n</rss>`;
+
+  const blob = new Blob([xml], { type: 'application/rss+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'feed.xml';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('📡 RSS feed XML file generated!', 'success');
+}
+
+/* ════════════════════════════════════════════════════
+   ACCENT COLOR THEME CUSTOMIZER
+════════════════════════════════════════════════════ */
+function applyAccentColor(color) {
+  if (!color) return;
+  document.documentElement.setAttribute('data-accent', color);
+  localStorage.setItem('kirengaAccentColor', color);
+  showToast(`🎨 Theme accent updated to ${color}`, 'info');
+}
+
+function initAccentColor() {
+  const saved = localStorage.getItem('kirengaAccentColor');
+  if (saved) {
+    document.documentElement.setAttribute('data-accent', saved);
+  }
+}
+
 /* ── History persistence ─────────────────────────── */
 function saveChatHistory() {
   try {
@@ -1574,6 +1686,7 @@ function clearChatHistory() {
 ════════════════════════════════════════════════════ */
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initAccentColor();
   setFooterYear();
 
   // Restore session

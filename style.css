@@ -2665,4 +2665,53 @@ footer { border-top: 3px solid rgba(255,255,255,.04); }
 .ad-package-title { font-weight: 700; font-size: .88rem; margin-bottom: 4px; }
 .ad-package-price { font-size: 1rem; font-weight: 800; color: var(--blue); }
 
+/* ══════════════════════════════════════════
+   ACCENT COLOR THEMES & COMMENT REACTIONS
+══════════════════════════════════════════ */
+[data-accent="emerald"] { --blue: #10b981; --blue-light: #ecfdf5; }
+[data-accent="violet"]  { --blue: #8b5cf6; --blue-light: #f5f3ff; }
+[data-accent="rose"]    { --blue: #f43f5e; --blue-light: #fff1f2; }
+[data-accent="amber"]   { --blue: #f59e0b; --blue-light: #fef3c7; }
+
+.accent-swatch-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.accent-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.accent-swatch:hover, .accent-swatch.active {
+  transform: scale(1.15);
+  border-color: var(--text-1);
+}
+
+.comment-reactions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+}
+.comment-reaction-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 2px 8px;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.comment-reaction-btn:hover, .comment-reaction-btn.active {
+  background: var(--blue-light);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+
 
