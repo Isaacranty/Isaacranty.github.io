@@ -1268,8 +1268,6 @@ const BOT_KB = [
 
 /* ── Chat state ──────────────────────────────────── */
 let chatHistory = []; // For Anthropic API context
-let chatWelcomed = false;
-const CHAT_STORAGE_KEY = 'kirengaChatHistory';
 
 /* ── Core functions ──────────────────────────────── */
 function getBotReply(msg) {
@@ -1961,9 +1959,6 @@ function loadCollabData() {
 /* ════════════════════════════════════════════════════
    DISCOUNT POPUP
 ════════════════════════════════════════════════════ */
-let discountCountdownTimer = null;
-let discountSecondsLeft = 86399; // 23h 59m 59s
-
 function showDiscountPopup(force = false) {
   if (!force && localStorage.getItem('discountDismissed')) return;
   if (!force && localStorage.getItem('discountShown')) return;
