@@ -1,5 +1,5 @@
-# Robots.txt for Kirenga Blog
+# Robots.txt for Kirenga Blog on GitHub Pages
 User-agent: *
 Allow: /
 
-Sitemap: https://kirengablog.co.ug/sitemap.xml
+Sitemap: https://isaacranty.github.io/blog/sitemap.xml

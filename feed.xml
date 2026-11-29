@@ -2,26 +2,26 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>Kirenga Blog — Notes, Ideas &amp; Reflections</title>
-  <link>https://kirengablog.co.ug/</link>
+  <link>https://isaacranty.github.io/blog/</link>
   <description>Coding tips, daily notes, ideas and photos by Kirenga Isaac.</description>
   <language>en-us</language>
-  <atom:link href="https://kirengablog.co.ug/feed.xml" rel="self" type="application/rss+xml" />
+  <atom:link href="https://isaacranty.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
 
   <item>
     <title>Welcome to Kirenga Blog!</title>
-    <link>https://kirengablog.co.ug/</link>
+    <link>https://isaacranty.github.io/blog/</link>
     <description>This is the first post on Kirenga Blog. Built from scratch on a phone using TrebEdit, then polished in VS Code.</description>
     <category>General</category>
     <pubDate>Wed, 08 Apr 2026 12:00:00 GMT</pubDate>
-    <guid>https://kirengablog.co.ug/#welcome</guid>
+    <guid>https://isaacranty.github.io/blog/#welcome</guid>
   </item>
   <item>
     <title>Why I build on my phone</title>
-    <link>https://kirengablog.co.ug/</link>
+    <link>https://isaacranty.github.io/blog/</link>
     <description>Most people think you need a powerful laptop to build great web projects. I proved that wrong. Using TrebEdit on Android, I built a full-featured blog.</description>
     <category>Ideas</category>
     <pubDate>Wed, 08 Apr 2026 10:00:00 GMT</pubDate>
-    <guid>https://kirengablog.co.ug/#phone-building</guid>
+    <guid>https://isaacranty.github.io/blog/#phone-building</guid>
   </item>
 </channel>
 </rss>
