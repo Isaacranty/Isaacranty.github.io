@@ -57,6 +57,9 @@ let posts = [], currentUser = null, currentImageData = null;
 let chatOpen = false, currentSort = 'newest', currentFilter = '';
 let openModalIndex = null, currentRating = 0, currentFeedbackType = 'suggestion';
 let mediaLibrary = [], activePanel = null;
+let discountCountdownTimer = null, discountSecondsLeft = 86400;
+let chatWelcomed = false;
+const CHAT_STORAGE_KEY = 'kirengaChatHistory';
 
 /* ════════════════════════════════════════════════════
    HELPERS
@@ -369,7 +372,7 @@ async function submitFeedback() {
 }
 
 /* ── Learn panel ───────────────────────────────────── */
-const LEARN_DATA = {
+var LEARN_DATA = {
   html: { sections: [
     { title: 'What is HTML?', body: 'HTML (HyperText Markup Language) is the backbone of every webpage. It defines structure and content using elements called tags.', code: '<!DOCTYPE html>\n<html lang="en">\n  <head><title>My Page</title></head>\n  <body>\n    <h1>Hello, World!</h1>\n    <p>This is a paragraph.</p>\n  </body>\n</html>' },
     { title: 'Common Tags', body: 'Key tags: `<h1>`–`<h6>` headings, `<p>` paragraphs, `<a>` links, `<img>` images, `<ul>`/`<ol>` lists, `<div>` containers, `<span>` inline.', code: '<a href="https://example.com" target="_blank">Click here</a>\n<img src="photo.jpg" alt="A description">\n<ul>\n  <li>Item one</li>\n  <li>Item two</li>\n</ul>' },
@@ -441,7 +444,7 @@ const LEARN_DATA = {
   cybersecurity: { sections: [
     { title: 'What is Cybersecurity?', body: 'Cybersecurity protects systems, networks and data from digital attacks, theft and damage. It covers offensive (red team) and defensive (blue team) disciplines.', code: '# Core cybersecurity domains:\n# 1. Network Security — firewalls, IDS/IPS, VPNs\n# 2. Application Security — OWASP Top 10, code review\n# 3. Cryptography — AES, RSA, TLS, hashing\n# 4. Incident Response — detect, contain, eradicate\n# 5. Penetration Testing — ethical hacking\n# 6. Social Engineering — phishing awareness' },
     { title: 'OWASP Top 10', body: 'The OWASP Top 10 lists the most critical web application vulnerabilities. Every developer should know these.', code: '# OWASP Top 10 (2021)\n# A01: Broken Access Control\n# A02: Cryptographic Failures\n# A03: Injection (SQLi, XSS, etc.)\n# A04: Insecure Design\n# A05: Security Misconfiguration\n# A06: Vulnerable Components\n# A07: Auth & Session Failures\n# A08: Software Integrity Failures\n# A09: Logging & Monitoring Failures\n# A10: SSRF (Server-Side Request Forgery)\n\n# Test for SQLi:\n# Input: admin\' OR \'1\'=\'1\' --\n# Safe code uses parameterised queries!' },
-    { title: 'SQL Injection', body: 'SQL injection lets attackers manipulate database queries by injecting malicious SQL into input fields. Always use parameterised queries.', code: '-- VULNERABLE (never do this!)\nSELECT * FROM users WHERE name = \'' + username + '\';\n\n-- Attacker input: \' OR 1=1 --\n-- Becomes: SELECT * FROM users WHERE name = \'\' OR 1=1 --\'\n-- Returns ALL users!\n\n-- SAFE: Parameterised query (Python)\ncursor.execute(\n    "SELECT * FROM users WHERE name = ?",\n    (username,)  # Input sanitised automatically\n)' },
+    { title: 'SQL Injection', body: 'SQL injection lets attackers manipulate database queries by injecting malicious SQL into input fields. Always use parameterised queries.', code: '-- VULNERABLE (never do this!)\nSELECT * FROM users WHERE name = \' + username + \';\n\n-- Attacker input: \' OR 1=1 --\n-- Becomes: SELECT * FROM users WHERE name = \'\' OR 1=1 --\'\n-- Returns ALL users!\n\n-- SAFE: Parameterised query (Python)\ncursor.execute(\n    "SELECT * FROM users WHERE name = ?",\n    (username,)\n)' },
     { title: 'XSS (Cross-Site Scripting)', body: 'XSS lets attackers inject malicious scripts into web pages viewed by other users. Always escape output and sanitise input.', code: '// VULNERABLE\ndocument.getElementById("output").innerHTML = userInput;\n// If userInput = "<script>document.cookie</script>"\n// The attacker runs code in your browser!\n\n// SAFE: use textContent, not innerHTML\ndocument.getElementById("output").textContent = userInput;\n\n// Or sanitise:\nfunction escapeHTML(s) {\n  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")\n          .replace(/>/g,"&gt;").replace(/"/g,"&quot;");\n}' },
     { title: 'Cryptography Basics', body: 'Cryptography protects data in transit and at rest. Know the difference between hashing, symmetric and asymmetric encryption.', code: '# Hashing (one-way) — passwords\nimport hashlib\nhash = hashlib.sha256("mypassword".encode()).hexdigest()\nprint(hash)  # Never reversible\n\n# Better: use bcrypt for passwords!\nimport bcrypt\npw = bcrypt.hashpw(b"mypassword", bcrypt.gensalt())\nprint(bcrypt.checkpw(b"mypassword", pw))  # True\n\n# TLS: HTTPS encrypts data between browser and server\n# AES: symmetric encryption for files and disks\n# RSA: asymmetric encryption for key exchange' },
     { title: 'Linux Security Commands', body: 'Security professionals rely on Linux. These commands help with reconnaissance, monitoring and hardening.', code: '# Check open ports\nnmap -sV 192.168.1.1\n\n# View listening services\nnetstat -tlnp\nss -tlnp\n\n# Check failed login attempts\ngrep "Failed password" /var/log/auth.log\n\n# File permissions\nchmod 600 ~/.ssh/id_rsa   # Private key: owner-only\nchown root:root /etc/passwd\n\n# Check running processes\nps aux | grep suspicious_process\n\n# Firewall rules (ufw)\nufw allow ssh\nufw enable\nufw status' },
