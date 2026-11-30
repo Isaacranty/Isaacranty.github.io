@@ -172,7 +172,7 @@ const DEFAULT_FALLBACK_POSTS = [
 ];
 
 function getStoredPosts() {
-  let posts = getStoredPosts();
+  let posts = lsGet('kirengaBlogPosts', []);
   if (!posts || posts.length === 0) {
     posts = DEFAULT_FALLBACK_POSTS;
     lsSet('kirengaBlogPosts', posts);
