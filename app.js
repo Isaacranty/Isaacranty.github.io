@@ -558,7 +558,7 @@ const LANG = {
   ru: { title: 'Заметки, Идеи и Размышления', sub: 'Советы по коду и мысли — сохраняются прямо в браузере.' },
   ko: { title: '노트, 아이디어 & 성찰', sub: '코딩 팁과 일상적인 생각 — 브라우저에 저장됩니다.' },
 };
-function changeLanguage(code) {
+window.changeLanguage = function changeLanguage(code) {
   save('kirengaLang', code);
   const s = LANG[code] || LANG.en;
   const h1 = document.querySelector('.hero h1'); const sub = document.querySelector('.hero-sub');
