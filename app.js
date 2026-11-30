@@ -607,14 +607,20 @@ async function doSignup(e) {
   if (!newUser) { showAlert('signup-alert', '⚠️ Could not create account. Please try again.', 'error'); return; }
   loginUser(newUser); closeAuth();
 }
-async function socialLogin(provider) {
-  const names = { Google: 'Google User', GitHub: 'GitHub User', Facebook: 'Facebook User', Twitter: 'Twitter User', Discord: 'Discord User', LinkedIn: 'LinkedIn User' };
-  const demo = { name: names[provider] || provider + ' User', username: provider.toLowerCase() + '_user', email: provider.toLowerCase().replace(/\s/g, '') + '@social.demo', via: provider, password: '' };
-  let user = await DB.getUserByEmail(demo.email);
-  if (!user) user = await DB.createUser(demo);
-  if (user) loginUser(user);
-  closeAuth();
-}
+  async function socialLogin(provider) {
+    if (DB.isReady && typeof DB.getOAuthUrl === 'function') {
+      window.location.href = DB.getOAuthUrl(provider);
+      return;
+    }
+    const names = { Google: 'Google User', GitHub: 'GitHub User', Facebook: 'Facebook User', Twitter: 'Twitter User', Discord: 'Discord User',
+LinkedIn: 'LinkedIn User' };
+    const demo = { name: names[provider] || provider + ' User', username: provider.toLowerCase() + '_user', email:
+provider.toLowerCase().replace(/\s/g, '') + '@social.demo', via: provider, password: '' };
+    let user = await DB.getUserByEmail(demo.email);
+    if (!user) user = await DB.createUser(demo);
+    if (user) loginUser(user);
+    closeAuth();
+  }
 function loginUser(user) {
   currentUser = user;
   save('kirengaCurrentUser', user);
