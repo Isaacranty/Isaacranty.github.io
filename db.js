@@ -18,8 +18,8 @@
 /* ════════════════════════════════════════════════════════════
    ▶ STEP 1: PASTE YOUR SUPABASE CREDENTIALS HERE
 ════════════════════════════════════════════════════════════ */
-const SUPABASE_URL      = 'https://jcjrbjxxbvsbeblfnnzf.supabase.co';   // ← replace
-const SUPABASE_ANON_KEY = 'sb_publishable__qrewhIcZ7siJunrafDYxQ_bmMKHHKO';              // ← replace
+const SUPABASE_URL      = 'https://mywqfsrpvybzezjyzelv.supabase.co';   // ← replace
+const SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';              // ← replace
 
 /* ════════════════════════════════════════════════════════════
    DB MODE DETECTION
