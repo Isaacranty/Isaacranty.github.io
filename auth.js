@@ -3,7 +3,7 @@
 'use strict';
 
 // Add a provider here ONLY after enabling it in Supabase, e.g. ['google', 'github']
-const ENABLED_PROVIDERS = [];
+const ENABLED_PROVIDERS = ['google', 'github'];
 
 const sbAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const SITE_URL = window.location.origin + '/';
