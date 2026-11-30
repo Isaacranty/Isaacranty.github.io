@@ -3680,24 +3680,6 @@ function restoreRevision(postIndex, revIdx) {
   toast('✅ Revision restored successfully!', 'success', 'Restored');
 }
 
-/* Patch publishPost to save revision */
-const _origPublishPost = window.publishPost || publishPost;
-async function publishPost(e) {
-  e.preventDefault();
-  const title = document.getElementById('new-title')?.value.trim();
-  const content = document.getElementById('new-content')?.value.trim();
-  if (title && content) {
-    // Save revision of existing post if editing (not new)
-    // For new posts, revision saved after creation
-  }
-  await _origPublishPost.call(this, e);
-  // Save revision for the newly published post
-  if (posts.length > 0) {
-    const latest = posts[0];
-    saveRevision(latest.id, latest.title, latest.content);
-  }
-}
-
 /* ════════════════════════════════════════════════════
    7. COMMENT MODERATION QUEUE
    Comments can be pending, approved, or spam.
