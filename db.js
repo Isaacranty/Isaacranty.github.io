@@ -140,23 +140,63 @@ function normaliseComment(row) {
 /* ════════════════════════════════════════════════════════════
    DB PUBLIC API
 ════════════════════════════════════════════════════════════ */
+const DEFAULT_FALLBACK_POSTS = [
+  {
+    id: "welcome-to-kirenga-blog",
+    title: "Welcome to Kirenga Blog — Notes, Ideas & Reflections",
+    category: "General",
+    content: "Welcome to Kirenga Blog! This platform is dedicated to sharing practical coding tips, daily developer notes, software architectural reflections, and tech ideas built directly from mobile and web tools. Explore our tutorials, playground, and cyber security games.",
+    tags: ["welcome", "blog", "coding", "uganda"],
+    authorName: "Kirenga Isaac",
+    date: "April 8, 2026",
+    iso: "2026-04-08T12:00:00.000Z",
+    views: 142,
+    reactions: { like: 12, love: 8 },
+    myReactions: {},
+    comments: []
+  },
+  {
+    id: "building-apps-on-mobile",
+    title: "Why I Build on Mobile & Modern Web Platforms",
+    category: "Ideas",
+    content: "Building applications and modern web platforms doesn't always require heavy desktop hardware. Using lightweight mobile code editors like TrebEdit on Android alongside modern web APIs, I created a full-featured progressive web application with local storage, PWA support, and real-time syncing.",
+    tags: ["mobile", "android", "pwa", "webdev"],
+    authorName: "Kirenga Isaac",
+    date: "April 8, 2026",
+    iso: "2026-04-08T10:00:00.000Z",
+    views: 98,
+    reactions: { like: 9, love: 5 },
+    myReactions: {},
+    comments: []
+  }
+];
+
+function getStoredPosts() {
+  let posts = getStoredPosts();
+  if (!posts || posts.length === 0) {
+    posts = DEFAULT_FALLBACK_POSTS;
+    lsSet('kirengaBlogPosts', posts);
+  }
+  return posts;
+}
+
 const DB = {
 
   isReady: DB_READY,
 
   /* ── POSTS ─────────────────────────────────────────── */
   async getPosts() {
-    if (!DB_READY) return lsGet('kirengaBlogPosts', []);
+    if (!DB_READY) return getStoredPosts();
     try {
       const rows = await SB.get('posts_with_reactions', 'order=created_at.desc&limit=200');
       return rows.map(normalisePost);
-    } catch (e) { console.warn('DB getPosts failed, using localStorage', e.message); return lsGet('kirengaBlogPosts', []); }
+    } catch (e) { console.warn('DB getPosts failed, using localStorage', e.message); return getStoredPosts(); }
   },
 
   async createPost(post) {
     const row = { title: post.title, content: post.content, category: post.category, tags: post.tags || [], image: post.image || null, author_name: post.authorName || 'Anonymous', author_id: post.authorId || null };
     if (!DB_READY) {
-      const posts = lsGet('kirengaBlogPosts', []);
+      const posts = getStoredPosts();
       const np = { ...post, id: Date.now().toString(36) + Math.random().toString(36).slice(2), iso: new Date().toISOString(), date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), reactions: {}, myReactions: {}, comments: [] };
       posts.unshift(np); lsSet('kirengaBlogPosts', posts); return np;
     }
@@ -165,14 +205,14 @@ const DB = {
       return normalisePost(created);
     } catch (e) {
       console.warn('DB createPost failed', e.message);
-      const posts = lsGet('kirengaBlogPosts', []);
+      const posts = getStoredPosts();
       const np = { ...post, id: Date.now().toString(36), iso: new Date().toISOString(), date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), reactions: {}, myReactions: {}, comments: [] };
       posts.unshift(np); lsSet('kirengaBlogPosts', posts); return np;
     }
   },
 
   async deletePost(id) {
-    if (!DB_READY) { lsSet('kirengaBlogPosts', lsGet('kirengaBlogPosts', []).filter(p => p.id !== id)); return true; }
+    if (!DB_READY) { lsSet('kirengaBlogPosts', getStoredPosts().filter(p => p.id !== id)); return true; }
     try { await SB.delete('posts', { id }); return true; }
     catch (e) { console.warn('DB deletePost failed', e.message); return false; }
   },
@@ -180,7 +220,7 @@ const DB = {
   async incrementViews(id, currentViews = 0) {
     const newViews = (currentViews || 0) + 1;
     if (!DB_READY) {
-      const posts = lsGet('kirengaBlogPosts', []);
+      const posts = getStoredPosts();
       const p = posts.find(x => x.id === id);
       if (p) { p.views = (p.views || 0) + 1; lsSet('kirengaBlogPosts', posts); }
       return newViews;
@@ -264,7 +304,7 @@ const DB = {
 
   /* ── COMMENTS ──────────────────────────────────────── */
   async getComments(postId) {
-    if (!DB_READY) return lsGet('kirengaBlogPosts', []).find(p => p.id === postId)?.comments || [];
+    if (!DB_READY) return getStoredPosts().find(p => p.id === postId)?.comments || [];
     try {
       const rows = await SB.get('comments', `post_id=eq.${postId}&order=created_at.asc`);
       const all = rows.map(normaliseComment);
@@ -277,7 +317,7 @@ const DB = {
   async addComment(postId, parentId, author, text) {
     const row = { post_id: postId, parent_id: parentId || null, author_name: author.name, author_email: author.email, author_via: author.via || 'email', author_id: author.id || null, text };
     if (!DB_READY) {
-      const posts = lsGet('kirengaBlogPosts', []); const idx = posts.findIndex(p => p.id === postId); if (idx === -1) return null;
+      const posts = getStoredPosts(); const idx = posts.findIndex(p => p.id === postId); if (idx === -1) return null;
       const c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2), postId, parentId: parentId || null, author: author.name, username: author.username || '', email: author.email, via: author.via || 'email', profilePic: author.profilePic || null, text, likes: 0, likedBy: [], replies: [], iso: new Date().toISOString() };
       posts[idx].comments = posts[idx].comments || [];
       if (parentId) { const fn = (arr) => { for (const x of arr) { if (x.id === parentId) { x.replies = x.replies || []; x.replies.push(c); return true; } if (x.replies && fn(x.replies)) return true; } }; fn(posts[idx].comments); }
@@ -290,7 +330,7 @@ const DB = {
 
   async likeComment(commentId, userEmail, currently_liked) {
     if (!DB_READY) {
-      const posts = lsGet('kirengaBlogPosts', []);
+      const posts = getStoredPosts();
       const fn = (arr) => { for (const c of arr) { if (c.id === commentId) { c.likedBy = c.likedBy || []; const i = c.likedBy.indexOf(userEmail); if (currently_liked) { if (i > -1) { c.likedBy.splice(i, 1); c.likes = Math.max(0, c.likes - 1); } } else { if (i === -1) { c.likedBy.push(userEmail); c.likes = (c.likes || 0) + 1; } } return true; } if (c.replies && fn(c.replies)) return true; } };
       posts.forEach(p => { if (p.comments) fn(p.comments); }); lsSet('kirengaBlogPosts', posts); return true;
     }
@@ -407,7 +447,7 @@ const DB = {
 ════════════════════════════════════════════════════════════ */
 async function migrateLocalStorageToSupabase() {
   if (!DB_READY || localStorage.getItem('kirengaMigrated')) return;
-  const localPosts = lsGet('kirengaBlogPosts', []);
+  const localPosts = getStoredPosts();
   const localUsers = lsGet('kirengaUsers', []);
   let migrated = 0;
   console.group('🔄 Migrating localStorage → Supabase');
