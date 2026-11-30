@@ -1605,7 +1605,7 @@ async function downloadRSSFeed() {
   const allPosts = await DB.getPosts();
   let xml = `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n<channel>\n`;
   xml += `<title>Kirenga Blog — Notes, Ideas &amp; Reflections</title>\n`;
-  xml += `<link>https://kirengablog.co.ug/</link>\n`;
+  xml += `<link>https://isaacranty.github.io/</link>\n`;
   xml += `<description>Coding tips, daily notes, ideas and photos by Kirenga Isaac.</description>\n`;
   allPosts.forEach(p => {
     xml += `  <item>\n`;
