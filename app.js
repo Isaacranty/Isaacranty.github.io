@@ -290,7 +290,7 @@ function liveSearch(val) {
 }
 
 /* ── Settings panel ────────────────────────────────── */
-function initSettingsPanel() {
+function initSettingsPanelBase() {
   const settings = load('kirengaSettings', {}); const u = currentUser || {};
   const fields = { 'settings-name': settings.name || u.name || '', 'settings-username': settings.username || u.username || '', 'settings-bio': settings.bio || u.bio || '', 'settings-website': settings.website || u.website || '' };
   Object.entries(fields).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.value = val; });
@@ -326,7 +326,7 @@ function removeProfilePic() {
   if (currentUser) { delete currentUser.profilePic; save('kirengaCurrentUser', currentUser); }
   updateSettingsPicPreview(); updateAllAvatars();
 }
-function saveSettings() {
+function saveSettingsBase() {
   const name = document.getElementById('settings-name')?.value.trim();
   const username = document.getElementById('settings-username')?.value.trim();
   const bio = document.getElementById('settings-bio')?.value.trim();
@@ -922,7 +922,7 @@ function updateCommentUI() {
   } else { inputArea.hidden = true; loginPrompt.hidden = false; }
 }
 
-async function submitComment() {
+async function submitCommentBase() {
   if (!currentUser) { showAuth('login'); return; }
   const textEl = document.getElementById('comment-text'); const text = textEl?.value.trim(); if (!text) return;
   const post = posts[openModalIndex]; if (!post) return;
@@ -1052,7 +1052,7 @@ function updateAllSidebars() {
 /* ════════════════════════════════════════════════════
    CONTACT / NEWSLETTER
 ════════════════════════════════════════════════════ */
-async function sendContact(e) {
+async function sendContactBase(e) {
   e.preventDefault();
   const name = document.getElementById('contact-name').value.trim();
   const email = document.getElementById('contact-email').value.trim();
@@ -1064,7 +1064,7 @@ async function sendContact(e) {
   showAlert('contact-alert', `✅ Thanks ${escapeHTML(name)}! Message ${DB.isReady ? 'sent to database' : 'saved locally'}.`);
   document.getElementById('contact-form').reset();
 }
-async function subscribeNewsletter(e) {
+async function subscribeNewsletterBase(e) {
   e.preventDefault();
   const email = document.getElementById('nl-email').value.trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('nl-alert', '⚠️ Valid email required.', 'error'); return; }
@@ -2403,7 +2403,7 @@ window.closePanel = function() {
   activePanel = null;
 };
 
-function initAdminDashboard() {
+function initAdminDashboardBase() {
   const views = load('kirengaViews', {});
   const totalViews = Object.values(views).reduce((s, v) => s + v, 0);
   const totalComments = posts.reduce((s, p) => s + (p.comments || []).length, 0);
@@ -2561,7 +2561,7 @@ function renderPostsPaginated() {
   const list = getSortedFilteredPosts();
   const visible = list.slice(0, postsPage * POSTS_PER_PAGE);
   const hasMore = visible.length < list.length;
-  if (!visible.length) { renderPosts(); return; }
+  if (!visible.length) { _origRenderPosts(); return; }
   // Build post HTML (same as renderPosts but limited)
   const views = load('kirengaViews', {});
   container.innerHTML = visible.map((post, i) => {
@@ -3236,7 +3236,7 @@ function setTimezone(tz) {
 }
 
 /* Extended initSettingsPanel — load all saved settings */
-const _origInitSettings = initSettingsPanel;
+const _origInitSettings = initSettingsPanelBase;
 function initSettingsPanel() {
   _origInitSettings();
   // Social links
@@ -3270,7 +3270,7 @@ function initSettingsPanel() {
 }
 
 /* Extended saveSettings — save all fields */
-const _origSaveSettings = saveSettings;
+const _origSaveSettings = saveSettingsBase;
 function saveSettings() {
   _origSaveSettings();
   // Save social links
@@ -3786,7 +3786,7 @@ function setupHoneypots() {
 }
 
 // Patch sendContact to check honeypot
-const _origSendContact = sendContact;
+const _origSendContact = sendContactBase;
 async function sendContact(e) {
   const hp = document.getElementById('contact-hp');
   if (hp && hp.value.trim()) {
@@ -3800,7 +3800,7 @@ async function sendContact(e) {
 }
 
 // Patch submitComment to check honeypot
-const _origSubmitComment = submitComment;
+const _origSubmitComment = submitCommentBase;
 async function submitComment() {
   const hp = document.getElementById('comment-hp');
   if (hp && hp.value.trim()) {
@@ -3851,7 +3851,7 @@ function updateSubscriberCount() {
 }
 
 /* Patch subscribeNewsletter to update count */
-const _origSubscribe = subscribeNewsletter;
+const _origSubscribe = subscribeNewsletterBase;
 async function subscribeNewsletter(e) {
   await _origSubscribe.call(this, e);
   updateSubscriberCount();
@@ -3920,7 +3920,7 @@ window.openPanel = function(id) {
 };
 
 // Extend admin dashboard with sitemap/robots/RSS buttons
-const _origInitAdmin = initAdminDashboard;
+const _origInitAdmin = initAdminDashboardBase;
 function initAdminDashboard() {
   _origInitAdmin();
   const manage = document.getElementById('admin-posts-list');
