@@ -797,6 +797,7 @@ async function publishPost(e) {
   const draft = { title, category, content, tags, image: currentImageData, authorName: currentUser?.name || 'Anonymous', authorId: currentUser?.id || null };
   const saved = await DB.createPost(draft);
   posts.unshift(saved); await savePosts(); renderPosts(); updateAllSidebars(); resetForm();
+  if (typeof saveRevision === 'function' && saved && saved.id) { saveRevision(saved.id, saved.title, saved.content); }
   showAlert('post-alert', DB.isReady ? '✅ Post published to database!' : '✅ Post published (saved locally)!');
   document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
 }
