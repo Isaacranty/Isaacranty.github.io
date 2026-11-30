@@ -344,15 +344,8 @@ const DB = {
   },
 
   /* ── NEWSLETTER ────────────────────────────────────── */
-      async subscribe(email) {
-      const s = lsGet('kirengaSubs', []);
-      if (s.includes(email)) return 'already';
-      s.push(email); lsSet('kirengaSubs', s);
-      if (DB_READY) {
-        try { await SB.post('newsletter', { email }); } catch (e) { console.warn('Supabase newsletter sync deferred', e.message); }
-      }
-      return 'ok';
-    },
+  async subscribe(email) {
+    if (!DB_READY) { const s = lsGet('kirengaSubs', []); if (s.includes(email)) return 'already'; s.push(email); lsSet('kirengaSubs', s); return 'ok'; }
     try { await SB.post('newsletter', { email }); return 'ok'; }
     catch (e) { if (e.message.includes('unique') || e.message.includes('duplicate')) return 'already'; console.warn('DB subscribe failed', e.message); return 'error'; }
   },
