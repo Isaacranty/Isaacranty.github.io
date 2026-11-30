@@ -1077,7 +1077,7 @@ async function subscribeNewsletterBase(e) {
 /* ════════════════════════════════════════════════════
    MISC
 ════════════════════════════════════════════════════ */
-function acceptCookies() { localStorage.setItem('cookiesAccepted', '1'); const b = document.getElementById('cookie-banner'); if (b) { b.classList.add('hidden'); setTimeout(() => b.remove(), 500); } }
+window.acceptCookies = function acceptCookies() { localStorage.setItem('cookiesAccepted', '1'); const b = document.getElementById('cookie-banner'); if (b) { b.classList.add('hidden'); setTimeout(() => b.remove(), 500); } }
 function clearAllData() { if (!confirm('Delete ALL posts, accounts and settings? This cannot be undone.')) return; localStorage.clear(); posts = []; currentUser = null; mediaLibrary = []; renderPosts(); updateAllSidebars(); updateAuthUI(); updateDrawerProfile(); alert('✅ All data cleared.'); }
 function initTheme() { const saved = localStorage.getItem('kirengaTheme'); const prefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches; applyTheme(saved || (prefersDark ? 'dark' : 'light')); }
 function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('kirengaTheme', t); const btn = document.getElementById('theme-toggle'); if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙'; const sw = document.getElementById('dark-toggle-switch'); if (sw) sw.classList.toggle('active', t === 'dark'); }
