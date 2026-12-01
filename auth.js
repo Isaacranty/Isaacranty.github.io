@@ -16,7 +16,7 @@ localStorage.setItem('kirengaMigrated', '1');
 const field = id => document.getElementById(id).value.trim();
 
 /* ── Sign up, log in, log out ─────────────────────── */
-doSignup = async function (e) {
+window.doSignup = async function (e) {
   e.preventDefault();
   const name = `${field('signup-fname')} ${field('signup-lname')}`.trim();
   const username = field('signup-username').replace(/^@/, '');
@@ -31,7 +31,7 @@ doSignup = async function (e) {
   else showAlert('signup-alert', '📧 Check your email and click the confirmation link, then log in.');
 };
 
-doLogin = async function (e) {
+window.doLogin = async function (e) {
   e.preventDefault();
   const email = field('login-email');
   const password = document.getElementById('login-password').value;
@@ -42,18 +42,18 @@ doLogin = async function (e) {
   closeAuth();
 };
 
-socialLogin = async function (provider) {
+window.socialLogin = async function (provider) {
   const id = { LinkedIn: 'linkedin_oidc' }[provider] || provider.toLowerCase();
   const { error } = await sbAuth.auth.signInWithOAuth({ provider: id, options: { redirectTo: SITE_URL } });
   if (error) showAlert('login-alert', '❌ ' + escapeHTML(error.message), 'error');
 };
 
-logout = async function () {
+window.logout = async function () {
   await sbAuth.auth.signOut();
   const dd = document.getElementById('user-dropdown'); if (dd) dd.hidden = true;
 };
 
-doForgot = async function (e) {
+window.doForgot = async function (e) {
   e.preventDefault();
   const email = field('forgot-email');
   if (!email) return showAlert('forgot-alert', '⚠️ Please enter your email.', 'error');
