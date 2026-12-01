@@ -4023,3 +4023,14 @@ document.addEventListener('DOMContentLoaded', function() {
   loadLiveNews('');
   loadAdminInbox();
 });
+
+/* ── Exit-Intent Popup Trigger ────────────────── */
+let exitIntentFired = false;
+document.addEventListener('mouseleave', e => {
+  if (e.clientY <= 10 && !exitIntentFired) {
+    exitIntentFired = true;
+    if (typeof showDiscountPopup === 'function') {
+      showDiscountPopup(true);
+    }
+  }
+});
