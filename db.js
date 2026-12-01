@@ -1,3 +1,11 @@
+﻿function parseYouTubeEmbeds(html) {
+  if (!html) return '';
+  return html.replace(/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/g, function(match, videoId) {
+    return '<div style="position:relative;width:100%;padding-bottom:56.25%;margin:16px 0;border-radius:12px;overflow:hidden;background:#000;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/' + videoId + '" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+  });
+}
+window.parseYouTubeEmbeds = parseYouTubeEmbeds;
+
 /* ═══════════════════════════════════════════════════════════════
    Kirenga Blog — db.js  (Database Layer)
    Uses Supabase PostgreSQL when credentials are provided.
@@ -116,7 +124,7 @@ function normalisePost(row) {
   return {
     id:          row.id,
     title:       row.title,
-    content:     row.content,
+    content:     parseYouTubeEmbeds(row.content),
     category:    row.category || 'General',
     tags:        row.tags || [],
     image:       row.image || null,
