@@ -96,6 +96,7 @@ if (sbAuth && sbAuth.auth) { sbAuth.auth.onAuthStateChange((event, session) => {
     }
   }, 0);
 });
+}
 
 /* ── Database calls that match the new rules ──────── */
 SB.post = async function (table, body) {
@@ -194,6 +195,3 @@ if (!ENABLED_PROVIDERS.length) {
     const divider = g.nextElementSibling;
     if (divider && divider.classList.contains('auth-divider')) divider.style.display = 'none';
   });
-}
-
-}
