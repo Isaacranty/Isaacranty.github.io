@@ -270,7 +270,21 @@
 <p class="drawer-version">Kirenga Blog v3.0 — DB Edition</p>
   </div>
 
-</aside>
+      <!-- Live Tech News Widget with Topic Filters -->
+      <div class="sidebar-card">
+        <p class="sidebar-section-label">🔥 Live Tech News</p>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="badge" style="cursor:pointer;border:none;background:var(--blue-light);color:var(--blue);" onclick="loadLiveNews('')">All</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('android')">#android</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('python')">#python</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('webdev')">#webdev</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('security')">#security</button>
+        </div>
+        <div id="live-news-feed" style="font-size:0.85rem;display:flex;flex-direction:column;gap:10px;">
+          <p style="color:var(--muted);font-size:0.82rem;">Loading live headlines...</p>
+        </div>
+      </div>
+    </aside>
 
 <!-- ══ PANEL OVERLAY ══ -->
 <div id="panel-overlay" class="panel-overlay" onclick="closePanel()"></div>
@@ -1439,7 +1453,21 @@
 
 </div>
 
-</aside><!-- /.sidebar -->
+      <!-- Live Tech News Widget with Topic Filters -->
+      <div class="sidebar-card">
+        <p class="sidebar-section-label">🔥 Live Tech News</p>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="badge" style="cursor:pointer;border:none;background:var(--blue-light);color:var(--blue);" onclick="loadLiveNews('')">All</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('android')">#android</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('python')">#python</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('webdev')">#webdev</button>
+          <button class="badge" style="cursor:pointer;border:none;background:var(--border);" onclick="loadLiveNews('security')">#security</button>
+        </div>
+        <div id="live-news-feed" style="font-size:0.85rem;display:flex;flex-direction:column;gap:10px;">
+          <p style="color:var(--muted);font-size:0.82rem;">Loading live headlines...</p>
+        </div>
+      </div>
+    </aside><!-- /.sidebar -->
 
     <!-- ════ MAIN CONTENT ════ -->
     <div class="main-content">
@@ -2448,6 +2476,12 @@
 <div class="admin-section">
       <h4 class="settings-section-title">Manage Posts &amp; SEO Tools</h4>
       <div id="admin-posts-list"></div>
+    <div class="admin-section">
+      <h4 class="settings-section-title">📥 Client Enquiries & Contact Messages</h4>
+      <div id="admin-inbox-messages" style="font-size:0.88rem;display:flex;flex-direction:column;gap:10px;">
+        <p style="color:var(--muted)">Loading messages...</p>
+      </div>
+    </div>
 
 </div>
 
@@ -2905,5 +2939,13 @@ document.head.appendChild(_donateStyle);
 <script src="db.js"></script>
 <script src="app.js"></script>
 <script src="auth.js"></script>
+<!-- Floating WhatsApp Chat Button -->
+<a href="https://wa.me/256743836859?text=Hello%20Isaac%2C%20I%20found%20your%20website%20and%20would%20like%20to%20connect!" 
+   target="_blank" rel="noopener" 
+   class="floating-whatsapp-btn" 
+   title="Chat on WhatsApp with Kirenga Isaac" 
+   aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.842-1.001zm11.387-5.464c-.285-.143-1.687-.833-1.947-.928-.26-.095-.45-.143-.639.143-.19.286-.735.928-.901 1.118-.166.19-.333.214-.618.071-.285-.143-1.205-.444-2.296-1.416-.848-.757-1.421-1.692-1.587-1.977-.166-.285-.018-.439.125-.581.129-.128.285-.333.428-.5.143-.166.19-.285.285-.476.095-.19.048-.357-.024-.5-.071-.143-.639-1.541-.876-2.109-.23-.553-.464-.477-.639-.486-.166-.008-.356-.01-.546-.01-.19 0-.5.071-.76.357-.26.286-.998.976-.998 2.38 0 1.405 1.023 2.76 1.166 2.951.143.19 2.013 3.074 4.877 4.31.681.294 1.213.47 1.627.601.684.217 1.307.186 1.8.113.551-.082 1.687-.69 1.925-1.356.238-.666.238-1.237.166-1.356-.07-.119-.26-.19-.545-.333z"/></svg>
+</a>
 </body>
 </html>

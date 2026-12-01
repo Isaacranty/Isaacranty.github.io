@@ -3967,3 +3967,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+/* ── Live Tech News Widget with Category Filter ────────────────── */
+async function loadLiveNews(tag = '') {
+  const container = document.getElementById('live-news-feed');
+  if (!container) return;
+  try {
+    const url = tag ? https://dev.to/api/articles?tag=&per_page=5 : 'https://dev.to/api/articles?per_page=5';
+    const res = await fetch(url);
+    const articles = await res.json();
+    if (!articles || !articles.length) { container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem">No news available.</p>'; return; }
+    container.innerHTML = articles.map(art => 
+      <a href="" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:block;padding-bottom:8px;border-bottom:1px solid var(--border);transition:color .2s;">
+        <strong style="font-size:0.86rem;display:block;margin-bottom:2px;line-height:1.3;"></strong>
+        <span style="font-size:0.75rem;color:var(--muted);">💬  • ❤️ </span>
+      </a>
+    ).join('');
+  } catch (e) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem">Could not load live news feed.</p>';
+  }
+}
+window.loadLiveNews = loadLiveNews;
+
+/* ── Admin Inbox Messages Loader ────────────────── */
+async function loadAdminInbox() {
+  const container = document.getElementById('admin-inbox-messages');
+  if (!container) return;
+  try {
+    const messages = await SB.get('contact_messages', 'order=created_at.desc&limit=20');
+    if (!messages || !messages.length) {
+      container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">No client messages received yet.</p>';
+      return;
+    }
+    container.innerHTML = messages.map(m => 
+      <div style="background:var(--bg);padding:12px 16px;border-radius:10px;border:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <strong>👤  <small style="color:var(--muted)">()</small></strong>
+          <span style="font-size:0.75rem;color:var(--muted);"></span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--blue);font-weight:600;margin-bottom:4px;">📌 </div>
+        <p style="font-size:0.85rem;color:var(--text);margin:0;"></p>
+      </div>
+    ).join('');
+  } catch (e) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">Could not load messages.</p>';
+  }
+}
+window.loadAdminInbox = loadAdminInbox;
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadLiveNews('');
+  loadAdminInbox();
+});
