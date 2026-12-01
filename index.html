@@ -83,7 +83,20 @@
 
   <!-- ══ GOOGLE ADSENSE VERIFICATION META & SCRIPT ══ -->
   <meta name="google-adsense-account" content="ca-pub-3250562534470930">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3250562534470930" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3250562534470930" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        try {
+          document.querySelectorAll('.adsbygoogle').forEach(el => {
+            if (!el.dataset.adsbygoogleStatus) {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            }
+          });
+        } catch (e) {}
+      }, 600);
+    });
+  </script>
   <script>
     window.closeDiscount = window.closeDiscount || function() {
       const p = document.getElementById('discount-popup'); if (p) p.hidden = true;
@@ -1394,7 +1407,7 @@
              data-ad-slot="auto"
              data-ad-format="rectangle"
              data-full-width-responsive="true"></ins>
-        <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}</script>
+        
       </div>
 
 <!-- Navigation -->
@@ -1502,7 +1515,7 @@
                data-ad-slot="auto"
                data-ad-format="auto"
                data-full-width-responsive="true"></ins>
-          <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}</script>
+          
         </div>
 
 <div id="posts-container" role="feed" aria-label="Blog posts" aria-live="polite">
