@@ -5,7 +5,14 @@
 // Add a provider here ONLY after enabling it in Supabase, e.g. ['google', 'github']
 const ENABLED_PROVIDERS = ['google', 'github'];
 
-const sbAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let sbAuth = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    sbAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (e) {
+  console.warn('Supabase auth client init deferred:', e.message);
+}
 const SITE_URL = window.location.origin + '/';
 
 // Remove demo sessions and stop the old local-to-cloud copy
@@ -74,7 +81,7 @@ function applySession(session) {
   updateAuthUI(); updateAllAvatars(); updateDrawerProfile(); updateCommentUI(); loadPosts();
 }
 
-sbAuth.auth.onAuthStateChange((event, session) => {
+if (sbAuth && sbAuth.auth) { sbAuth.auth.onAuthStateChange((event, session) => {
   SB.headers.Authorization = `Bearer ${session ? session.access_token : SUPABASE_ANON_KEY}`;
   // setTimeout avoids a Supabase deadlock inside this callback
   setTimeout(async () => {
@@ -187,4 +194,6 @@ if (!ENABLED_PROVIDERS.length) {
     const divider = g.nextElementSibling;
     if (divider && divider.classList.contains('auth-divider')) divider.style.display = 'none';
   });
+}
+
 }
