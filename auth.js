@@ -140,7 +140,7 @@ DB.createPost = async function (post) {
   return saved;
 };
 
-DB.window.deletePost = async function (id) {
+DB.deletePost = async function (id) {
   const { data, error } = await sbAuth.from('posts').delete().eq('id', id).select('id');
   return !error && data.length > 0;
 };
