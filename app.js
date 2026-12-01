@@ -3967,22 +3967,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-
 /* ── Live Tech News Widget with Category Filter ────────────────── */
-async function loadLiveNews(tag = '') {
+async function loadLiveNews(tag) {
+  tag = tag || '';
   const container = document.getElementById('live-news-feed');
   if (!container) return;
   try {
-    const url = tag ? https://dev.to/api/articles?tag=&per_page=5 : 'https://dev.to/api/articles?per_page=5';
+    const url = tag ? ('https://dev.to/api/articles?tag=' + encodeURIComponent(tag) + '&per_page=5') : 'https://dev.to/api/articles?per_page=5';
     const res = await fetch(url);
     const articles = await res.json();
     if (!articles || !articles.length) { container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem">No news available.</p>'; return; }
-    container.innerHTML = articles.map(art => 
-      <a href="" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:block;padding-bottom:8px;border-bottom:1px solid var(--border);transition:color .2s;">
-        <strong style="font-size:0.86rem;display:block;margin-bottom:2px;line-height:1.3;"></strong>
-        <span style="font-size:0.75rem;color:var(--muted);">💬  • ❤️ </span>
-      </a>
-    ).join('');
+    container.innerHTML = articles.map(function(art) {
+      return '<a href="' + escapeHTML(art.url) + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:block;padding-bottom:8px;border-bottom:1px solid var(--border);">' +
+        '<strong style="font-size:0.86rem;display:block;margin-bottom:2px;line-height:1.3;">' + escapeHTML(art.title) + '</strong>' +
+        '<span style="font-size:0.75rem;color:var(--muted);">💬 ' + (art.comments_count || 0) + ' • ❤️ ' + (art.public_reactions_count || 0) + '</span>' +
+      '</a>';
+    }).join('');
   } catch (e) {
     container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem">Could not load live news feed.</p>';
   }
@@ -3999,23 +3999,23 @@ async function loadAdminInbox() {
       container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">No client messages received yet.</p>';
       return;
     }
-    container.innerHTML = messages.map(m => 
-      <div style="background:var(--bg);padding:12px 16px;border-radius:10px;border:1px solid var(--border);">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-          <strong>👤  <small style="color:var(--muted)">()</small></strong>
-          <span style="font-size:0.75rem;color:var(--muted);"></span>
-        </div>
-        <div style="font-size:0.8rem;color:var(--blue);font-weight:600;margin-bottom:4px;">📌 </div>
-        <p style="font-size:0.85rem;color:var(--text);margin:0;"></p>
-      </div>
-    ).join('');
+    container.innerHTML = messages.map(function(m) {
+      return '<div style="background:var(--bg);padding:12px 16px;border-radius:10px;border:1px solid var(--border);">' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">' +
+          '<strong>👤 ' + escapeHTML(m.name || 'Visitor') + ' <small style="color:var(--muted)">(' + escapeHTML(m.email) + ')</small></strong>' +
+          '<span style="font-size:0.75rem;color:var(--muted);">' + new Date(m.created_at).toLocaleDateString() + '</span>' +
+        '</div>' +
+        '<div style="font-size:0.8rem;color:var(--blue);font-weight:600;margin-bottom:4px;">📌 ' + escapeHTML(m.subject || 'Enquiry') + '</div>' +
+        '<p style="font-size:0.85rem;color:var(--text);margin:0;">' + escapeHTML(m.message) + '</p>' +
+      '</div>';
+    }).join('');
   } catch (e) {
     container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">Could not load messages.</p>';
   }
 }
 window.loadAdminInbox = loadAdminInbox;
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
   loadLiveNews('');
   loadAdminInbox();
 });

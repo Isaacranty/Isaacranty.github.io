@@ -13,14 +13,14 @@ try {
 } catch (e) {
   console.warn('Supabase auth client init deferred:', e.message);
 }
-var SITE_URL = window.location.origin + '/';
+const SITE_URL = window.location.origin + '/';
 
 // Remove demo sessions and stop the old local-to-cloud copy
 localStorage.removeItem('kirengaCurrentUser');
 localStorage.removeItem('kirengaUsers');
 localStorage.setItem('kirengaMigrated', '1');
 
-var field = id => document.getElementById(id).value.trim();
+const field = id => document.getElementById(id).value.trim();
 
 /* ── Sign up, log in, log out ─────────────────────── */
 window.doSignup = async function (e) {
@@ -81,7 +81,7 @@ function applySession(session) {
   updateAuthUI(); updateAllAvatars(); updateDrawerProfile(); updateCommentUI(); loadPosts();
 }
 
-if (sbAuth && sbAuth.auth) { sbAuth.auth.onAuthStateChange((event, session) => {
+sbAuth.auth.onAuthStateChange((event, session) => {
   SB.headers.Authorization = `Bearer ${session ? session.access_token : SUPABASE_ANON_KEY}`;
   // setTimeout avoids a Supabase deadlock inside this callback
   setTimeout(async () => {
@@ -96,7 +96,6 @@ if (sbAuth && sbAuth.auth) { sbAuth.auth.onAuthStateChange((event, session) => {
     }
   }, 0);
 });
-}
 
 /* ── Database calls that match the new rules ──────── */
 SB.post = async function (table, body) {
@@ -140,7 +139,7 @@ DB.createPost = async function (post) {
   return saved;
 };
 
-DB.deletePost = async function (id) {
+DB.window.deletePost = async function (id) {
   const { data, error } = await sbAuth.from('posts').delete().eq('id', id).select('id');
   return !error && data.length > 0;
 };
@@ -195,3 +194,4 @@ if (!ENABLED_PROVIDERS.length) {
     const divider = g.nextElementSibling;
     if (divider && divider.classList.contains('auth-divider')) divider.style.display = 'none';
   });
+}
