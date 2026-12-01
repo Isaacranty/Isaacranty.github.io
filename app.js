@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════
    Kirenga Blog — app.js  v3.0 Final
    Drawer · Panels · Posts · Auth · Reactions · Comments
    Replies · Share · Chatbot · DB integration
@@ -3972,15 +3972,19 @@ async function loadLiveNews(tag) {
   tag = tag || '';
   const container = document.getElementById('live-news-feed');
   if (!container) return;
+  container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem;animation:pulse 1.5s infinite;">⚡ Fetching live headlines...</p>';
   try {
     const url = tag ? ('https://dev.to/api/articles?tag=' + encodeURIComponent(tag) + '&per_page=5') : 'https://dev.to/api/articles?per_page=5';
     const res = await fetch(url);
     const articles = await res.json();
     if (!articles || !articles.length) { container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem">No news available.</p>'; return; }
     container.innerHTML = articles.map(function(art) {
-      return '<a href="' + escapeHTML(art.url) + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:block;padding-bottom:8px;border-bottom:1px solid var(--border);">' +
-        '<strong style="font-size:0.86rem;display:block;margin-bottom:2px;line-height:1.3;">' + escapeHTML(art.title) + '</strong>' +
-        '<span style="font-size:0.75rem;color:var(--muted);">💬 ' + (art.comments_count || 0) + ' • ❤️ ' + (art.public_reactions_count || 0) + '</span>' +
+      return '<a href="' + escapeHTML(art.url) + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:block;padding:10px 12px;margin-bottom:6px;background:var(--bg);border-radius:8px;border:1px solid var(--border);transition:transform 0.2s ease, border-color 0.2s ease;" onmouseover="this.style.transform=\'translateY(-2px)\';this.style.borderColor=\'var(--blue)\'" onmouseout="this.style.transform=\'none\';this.style.borderColor=\'var(--border)\'">' +
+        '<strong style="font-size:0.85rem;display:block;margin-bottom:4px;line-height:1.3;color:var(--text);">' + escapeHTML(art.title) + '</strong>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:var(--muted);">' +
+          '<span>by ' + escapeHTML(art.user ? art.user.name : 'Dev.to Author') + '</span>' +
+          '<span>💬 ' + (art.comments_count || 0) + ' • ❤️ ' + (art.public_reactions_count || 0) + '</span>' +
+        '</div>' +
       '</a>';
     }).join('');
   } catch (e) {
