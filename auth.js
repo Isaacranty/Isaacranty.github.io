@@ -3,7 +3,7 @@
 'use strict';
 
 // Add a provider here ONLY after enabling it in Supabase, e.g. ['google', 'github']
-const ENABLED_PROVIDERS = ['google', 'github'];
+var ENABLED_PROVIDERS = ['google', 'github'];
 
 let sbAuth = null;
 try {
@@ -13,14 +13,14 @@ try {
 } catch (e) {
   console.warn('Supabase auth client init deferred:', e.message);
 }
-const SITE_URL = window.location.origin + '/';
+var SITE_URL = window.location.origin + '/';
 
 // Remove demo sessions and stop the old local-to-cloud copy
 localStorage.removeItem('kirengaCurrentUser');
 localStorage.removeItem('kirengaUsers');
 localStorage.setItem('kirengaMigrated', '1');
 
-const field = id => document.getElementById(id).value.trim();
+var field = id => document.getElementById(id).value.trim();
 
 /* ── Sign up, log in, log out ─────────────────────── */
 window.doSignup = async function (e) {
@@ -140,7 +140,7 @@ DB.createPost = async function (post) {
   return saved;
 };
 
-DB.deletePost = async function (id) {
+DB.window.deletePost = async function (id) {
   const { data, error } = await sbAuth.from('posts').delete().eq('id', id).select('id');
   return !error && data.length > 0;
 };
@@ -160,7 +160,7 @@ DB.setReaction = async function (postId, _email, _userId, emojiKey) {
 
 /* ── Publish and delete ───────────────────────────── */
 let publishing = false;
-publishPost = async function (e) {
+window.publishPost = async function (e) {
   e.preventDefault();
   if (publishing) return;
   if (!currentUser) return showAuth('login');
@@ -178,7 +178,7 @@ publishPost = async function (e) {
   } finally { publishing = false; }
 };
 
-deletePost = async function (index) {
+window.deletePost = async function (index) {
   const post = posts[index];
   if (!post || !confirm('Delete this post permanently?')) return;
   if (!(await DB.deletePost(post.id))) return alert('You can only delete your own posts.');
