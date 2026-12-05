@@ -4034,3 +4034,51 @@ document.addEventListener('mouseleave', e => {
     }
   }
 });
+
+
+/* ── Web Push Notifications ────────────────── */
+async function requestPushNotification() {
+  if (!('Notification' in window)) { showToast('Push notifications not supported in this browser.', 'error'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    showToast('Notifications enabled! You will receive alerts for new posts.', 'success');
+  } else {
+    showToast('Notification permission denied.', 'error');
+  }
+}
+window.requestPushNotification = requestPushNotification;
+
+/* ── Reading Time Estimation ────────────────── */
+function calculateReadingTime(content) {
+  const words = (content || '').replace(/<[^>]*>/g, '').split(/\s+/).length;
+  const minutes = Math.ceil(words / 200);
+  return minutes + ' min read';
+}
+window.calculateReadingTime = calculateReadingTime;
+
+/* ── One-Click Code Snippet Copy Buttons ────────────────── */
+function enhanceCodeBlocks(container) {
+  if (!container) return;
+  container.querySelectorAll('pre').forEach(pre => {
+    if (pre.querySelector('.code-copy-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'code-copy-btn';
+    btn.textContent = 'Copy';
+    btn.style.cssText = 'position:absolute;top:8px;right:8px;background:var(--blue);color:#fff;border:none;padding:4px 10px;border-radius:4px;font-size:0.75rem;cursor:pointer;opacity:0.8;transition:opacity 0.2s;';
+    btn.onmouseover = () => btn.style.opacity = '1';
+    btn.onmouseout = () => btn.style.opacity = '0.8';
+    btn.onclick = () => {
+      const code = pre.querySelector('code') || pre;
+      navigator.clipboard.writeText(code.textContent);
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    };
+    pre.style.position = 'relative';
+    pre.appendChild(btn);
+  });
+}
+window.enhanceCodeBlocks = enhanceCodeBlocks;
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.post-content, article, .card').forEach(el => enhanceCodeBlocks(el));
+});
