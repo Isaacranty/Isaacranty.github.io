@@ -436,14 +436,14 @@
 <div class="settings-section">
         <h4 class="settings-section-title">Accent Colour</h4>
         <div class="accent-colours">
-          <button class="accent-btn active" data-color="#1a73e8" onclick="setAccentColor(this,'#1a73e8')" title="Blue (default)" style="background:#1a73e8"></button>
-          <button class="accent-btn" data-color="#34a853" onclick="setAccentColor(this,'#34a853')" title="Green" style="background:#34a853"></button>
-          <button class="accent-btn" data-color="#7c3aed" onclick="setAccentColor(this,'#7c3aed')" title="Purple" style="background:#7c3aed"></button>
-          <button class="accent-btn" data-color="#e53935" onclick="setAccentColor(this,'#e53935')" title="Red" style="background:#e53935"></button>
-          <button class="accent-btn" data-color="#f9ab00" onclick="setAccentColor(this,'#f9ab00')" title="Yellow" style="background:#f9ab00"></button>
-          <button class="accent-btn" data-color="#00897b" onclick="setAccentColor(this,'#00897b')" title="Teal" style="background:#00897b"></button>
-          <button class="accent-btn" data-color="#d81b60" onclick="setAccentColor(this,'#d81b60')" title="Pink" style="background:#d81b60"></button>
-          <button class="accent-btn" data-color="#0288d1" onclick="setAccentColor(this,'#0288d1')" title="Sky" style="background:#0288d1"></button>
+          <button class="accent-btn active" data-color="#1a73e8" onclick="setAccentColor(this, this,'#1a73e8')" title="Blue (default)" style="background:#1a73e8"></button>
+          <button class="accent-btn" data-color="#34a853" onclick="setAccentColor(this, this,'#34a853')" title="Green" style="background:#34a853"></button>
+          <button class="accent-btn" data-color="#7c3aed" onclick="setAccentColor(this, this,'#7c3aed')" title="Purple" style="background:#7c3aed"></button>
+          <button class="accent-btn" data-color="#e53935" onclick="setAccentColor(this, this,'#e53935')" title="Red" style="background:#e53935"></button>
+          <button class="accent-btn" data-color="#f9ab00" onclick="setAccentColor(this, this,'#f9ab00')" title="Yellow" style="background:#f9ab00"></button>
+          <button class="accent-btn" data-color="#00897b" onclick="setAccentColor(this, this,'#00897b')" title="Teal" style="background:#00897b"></button>
+          <button class="accent-btn" data-color="#d81b60" onclick="setAccentColor(this, this,'#d81b60')" title="Pink" style="background:#d81b60"></button>
+          <button class="accent-btn" data-color="#0288d1" onclick="setAccentColor(this, this,'#0288d1')" title="Sky" style="background:#0288d1"></button>
         </div>
 
 </div>
@@ -1288,10 +1288,10 @@
       <button class="header-icon-btn" onclick="openPanel('search')" aria-label="Search">🔍</button>
       <a href="#write" class="btn btn-sm btn-outline-white">+ New Post</a>
       <div class="theme-picker-wrap" title="Choose accent color" style="display:flex;gap:6px;align-items:center;margin-left:10px;margin-right:10px;">
-  <button style="width:14px;height:14px;border-radius:50%;background:#c9a84c;border:none;cursor:pointer;" onclick="setAccentColor('#c9a84c','#e8c97a')" title="Gold"></button>
-  <button style="width:14px;height:14px;border-radius:50%;background:#3b82f6;border:none;cursor:pointer;" onclick="setAccentColor('#3b82f6','#60a5fa')" title="Blue"></button>
-  <button style="width:14px;height:14px;border-radius:50%;background:#10b981;border:none;cursor:pointer;" onclick="setAccentColor('#10b981','#34d399')" title="Emerald"></button>
-  <button style="width:14px;height:14px;border-radius:50%;background:#8b5cf6;border:none;cursor:pointer;" onclick="setAccentColor('#8b5cf6','#a78bfa')" title="Purple"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#c9a84c;border:none;cursor:pointer;" onclick="setAccentColor(this, '#c9a84c','#e8c97a')" title="Gold"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#3b82f6;border:none;cursor:pointer;" onclick="setAccentColor(this, '#3b82f6','#60a5fa')" title="Blue"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#10b981;border:none;cursor:pointer;" onclick="setAccentColor(this, '#10b981','#34d399')" title="Emerald"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#8b5cf6;border:none;cursor:pointer;" onclick="setAccentColor(this, '#8b5cf6','#a78bfa')" title="Purple"></button>
 </div>
 <div id="auth-buttons" class="auth-header-btns">
         <button class="btn btn-sm btn-outline-white" onclick="showAuth('login')">Log in</button>
