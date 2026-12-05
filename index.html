@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <!-- Google tag (gtag.js) -->
@@ -14,74 +14,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 
   <!-- ══ REAL-TIME INTELLIGENT AI ASSISTANT CHATBOT ══ -->
-<div id="ai-chat-widget" style="position:fixed;bottom:24px;left:24px;z-index:998;font-family:inherit;">
-  <button onclick="toggleAiChat()" style="background:var(--blue,#3b82f6);color:#fff;border:none;width:52px;height:52px;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,0.35);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='none'" title="Chat with Kirenga AI">🤖</button>
-  <div id="ai-chat-box" hidden style="position:absolute;bottom:68px;left:0;width:340px;height:460px;background:var(--surface,#102240);border:1px solid var(--border,#1a3558);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:flex;flex-direction:column;overflow:hidden;">
-    <div style="background:var(--navy,#0a1628);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:1.2rem;">🤖</span>
-        <div>
-          <strong style="color:var(--text,#f8f9fc);font-size:0.9rem;display:block;line-height:1.2;">Kirenga AI</strong>
-          <span style="font-size:0.72rem;color:var(--green,#10b981);display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:var(--green,#10b981);border-radius:50%;display:inline-block;"></span> Real-Time Assistant</span>
-        </div>
-      </div>
-      <button onclick="toggleAiChat()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;">✕</button>
-    </div>
-    <div id="ai-chat-messages" style="flex:1;padding:14px;overflow-y:auto;font-size:0.85rem;display:flex;flex-direction:column;gap:10px;color:var(--text);">
-      <div style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;">👋 Hello! I'm Kirenga's real-time AI assistant. Ask me anything about Linux, web development, our tutorials, or hiring Kirenga Isaac!</div>
-    </div>
-    <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:6px;background:var(--navy);">
-      <input type="text" id="ai-chat-input" placeholder="Ask a real-time question..." style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:0.85rem;outline:none;" onkeydown="if(event.key==='Enter')sendAiMessage()">
-      <button onclick="sendAiMessage()" style="background:var(--blue);color:#fff;border:none;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Send</button>
-    </div>
-  </div>
-</div>
-<script>
-  function toggleAiChat() {
-    const box = document.getElementById('ai-chat-box');
-    if (box) box.hidden = !box.hidden;
-    if (!box.hidden) document.getElementById('ai-chat-input')?.focus();
-  }
-  function sendAiMessage() {
-    const input = document.getElementById('ai-chat-input');
-    const msg = input ? input.value.trim() : '';
-    if (!msg) return;
-    const chat = document.getElementById('ai-chat-messages');
-    chat.innerHTML += '<div style="background:var(--blue);color:#fff;padding:9px 14px;border-radius:12px;max-width:85%;align-self:flex-end;line-height:1.4;">' + escapeHTML(msg) + '</div>';
-    input.value = '';
-    chat.scrollTop = chat.scrollHeight;
 
-    const typingId = 'typing-' + Date.now();
-    chat.innerHTML += '<div id="' + typingId + '" style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;color:var(--muted);font-style:italic;">Kirenga AI is searching knowledge base...</div>';
-    chat.scrollTop = chat.scrollHeight;
-
-    setTimeout(() => {
-      document.getElementById(typingId)?.remove();
-      let reply = "That's a great question! Kirenga Isaac specializes in Linux systems, web applications, and network security. You can book a consultation or send a message via the contact form!";
-      const lower = msg.toLowerCase();
-      
-      if (lower.includes('linux') || lower.includes('server') || lower.includes('ubuntu') || lower.includes('debian') || lower.includes('command') || lower.includes('shell')) {
-        reply = "🐧 Linux Systems: Kirenga specializes in Ubuntu/Debian server hardening, UFW firewalls, SSH key security, and shell scripting. Check out our 'Introduction to Linux' tutorial on the blog feed!";
-      } else if (lower.includes('contact') || lower.includes('hire') || lower.includes('email') || lower.includes('whatsapp') || lower.includes('reach')) {
-        reply = "📬 Direct Contact: You can reach Kirenga Isaac directly at kirengaisaac@gmail.com, WhatsApp +256 743 836 859, or drop your project requirements in the portfolio contact section.";
-      } else if (lower.includes('price') || lower.includes('cost') || lower.includes('rate') || lower.includes('budget') || lower.includes('charge')) {
-        reply = "💰 Pricing: Rates depend on project scope and complexity. Check the pricing tier section on the portfolio or schedule a direct 30-minute consultation via Calendly!";
-      } else if (lower.includes('android') || lower.includes('mobile') || lower.includes('kotlin') || lower.includes('compose')) {
-        reply = "📱 Android Development: Kirenga builds high-performance Android apps using Kotlin, Jetpack Compose, and Material 3 design systems.";
-      } else if (typeof posts !== 'undefined' && posts.length > 0) {
-        const found = posts.find(p => p.title.toLowerCase().includes(lower) || p.content.toLowerCase().includes(lower));
-        if (found) {
-          reply = 🔍 Found in Real-Time Blog Archive: "". Check out the main blog feed to read the full article!;
-        }
-      }
-      
-      chat.innerHTML += '<div style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;color:var(--text);">' + escapeHTML(reply) + '</div>';
-      chat.scrollTop = chat.scrollHeight;
-    }, 700);
-  }
-  window.toggleAiChat = toggleAiChat;
-  window.sendAiMessage = sendAiMessage;
-</script>
 <!-- Tawk.to Live Chat Integration -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
