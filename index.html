@@ -3043,47 +3043,6 @@ document.head.appendChild(_donateStyle);
   <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.842-1.001zm11.387-5.464c-.285-.143-1.687-.833-1.947-.928-.26-.095-.45-.143-.639.143-.19.286-.735.928-.901 1.118-.166.19-.333.214-.618.071-.285-.143-1.205-.444-2.296-1.416-.848-.757-1.421-1.692-1.587-1.977-.166-.285-.018-.439.125-.581.129-.128.285-.333.428-.5.143-.166.19-.285.285-.476.095-.19.048-.357-.024-.5-.071-.143-.639-1.541-.876-2.109-.23-.553-.464-.477-.639-.486-.166-.008-.356-.01-.546-.01-.19 0-.5.071-.76.357-.26.286-.998.976-.998 2.38 0 1.405 1.023 2.76 1.166 2.951.143.19 2.013 3.074 4.877 4.31.681.294 1.213.47 1.627.601.684.217 1.307.186 1.8.113.551-.082 1.687-.69 1.925-1.356.238-.666.238-1.237.166-1.356-.07-.119-.26-.19-.545-.333z"/></svg>
 </a>
 <!-- ══ UPGRADED INTELLIGENT AI ASSISTANT CHATBOT ══ -->
-<div id="ai-chat-widget" style="position:fixed;bottom:24px;left:24px;z-index:998;font-family:inherit;">
-  <button onclick="toggleAiChat()" style="background:var(--blue,#3b82f6);color:#fff;border:none;width:52px;height:52px;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,0.35);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='none'" title="Chat with Kirenga AI">🤖</button>
-  <div id="ai-chat-box" hidden style="position:absolute;bottom:68px;left:0;width:340px;height:460px;background:var(--surface,#102240);border:1px solid var(--border,#1a3558);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:flex;flex-direction:column;overflow:hidden;">
-    <div style="background:var(--navy,#0a1628);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:1.2rem;">🤖</span>
-        <div>
-          <strong style="color:var(--text,#f8f9fc);font-size:0.9rem;display:block;line-height:1.2;">Kirenga AI</strong>
-          <span style="font-size:0.72px;color:var(--green,#10b981);display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:var(--green,#10b981);border-radius:50%;display:inline-block;"></span> Online</span>
-        </div>
-      </div>
-      <button onclick="toggleAiChat()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;">✕</button>
-    </div>
-    <div id="ai-chat-messages" style="flex:1;padding:14px;overflow-y:auto;font-size:0.85rem;display:flex;flex-direction:column;gap:10px;color:var(--text);">
-      <div style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;">👋 Hello! I'm Kirenga's intelligent assistant. Ask me about Linux systems, web development, pricing, or how to hire Kirenga Isaac!</div>
-    </div>
-    <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:6px;background:var(--navy);">
-      <input type="text" id="ai-chat-input" placeholder="Ask a question..." style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:0.85rem;outline:none;" onkeydown="if(event.key==='Enter')sendAiMessage()">
-      <button onclick="sendAiMessage()" style="background:var(--blue);color:#fff;border:none;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Send</button>
-    </div>
-  </div>
-</div>
 
-<!-- Tawk.to Live Chat Integration -->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/69f310ff6bd0791c36705f8c/1jnenkpr6';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-
-function openLiveChat() {
-  if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
-    Tawk_API.maximize();
-  }
-}
-window.openLiveChat = openLiveChat;
-</script>
 </body>
 </html>
