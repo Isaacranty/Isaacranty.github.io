@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <!-- Google tag (gtag.js) -->
@@ -1287,7 +1287,13 @@
       <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
       <button class="header-icon-btn" onclick="openPanel('search')" aria-label="Search">🔍</button>
       <a href="#write" class="btn btn-sm btn-outline-white">+ New Post</a>
-      <div id="auth-buttons" class="auth-header-btns">
+      <div class="theme-picker-wrap" title="Choose accent color" style="display:flex;gap:6px;align-items:center;margin-left:10px;margin-right:10px;">
+  <button style="width:14px;height:14px;border-radius:50%;background:#c9a84c;border:none;cursor:pointer;" onclick="setAccentColor('#c9a84c','#e8c97a')" title="Gold"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#3b82f6;border:none;cursor:pointer;" onclick="setAccentColor('#3b82f6','#60a5fa')" title="Blue"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#10b981;border:none;cursor:pointer;" onclick="setAccentColor('#10b981','#34d399')" title="Emerald"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#8b5cf6;border:none;cursor:pointer;" onclick="setAccentColor('#8b5cf6','#a78bfa')" title="Purple"></button>
+</div>
+<div id="auth-buttons" class="auth-header-btns">
         <button class="btn btn-sm btn-outline-white" onclick="showAuth('login')">Log in</button>
         <button class="btn-hero-primary-sm" onclick="showAuth('signup')">Sign up</button>
       </div>
