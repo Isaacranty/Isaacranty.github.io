@@ -3065,45 +3065,7 @@ document.head.appendChild(_donateStyle);
     </div>
   </div>
 </div>
-<script>
-  function toggleAiChat() {
-    const box = document.getElementById('ai-chat-box');
-    if (box) box.hidden = !box.hidden;
-    if (!box.hidden) document.getElementById('ai-chat-input')?.focus();
-  }
-  function sendAiMessage() {
-    const input = document.getElementById('ai-chat-input');
-    const msg = input ? input.value.trim() : '';
-    if (!msg) return;
-    const chat = document.getElementById('ai-chat-messages');
-    chat.innerHTML += '<div style="background:var(--blue);color:#fff;padding:9px 14px;border-radius:12px;max-width:85%;align-self:flex-end;line-height:1.4;">' + escapeHTML(msg) + '</div>';
-    input.value = '';
-    chat.scrollTop = chat.scrollHeight;
 
-    setTimeout(() => {
-      let reply = "That's a great question! Kirenga Isaac specializes in Linux systems, web applications, and network security. You can book a consultation or send a message via the contact form!";
-      const lower = msg.toLowerCase();
-      if (lower.includes('contact') || lower.includes('hire') || lower.includes('email') || lower.includes('message')) {
-        reply = "You can reach Kirenga Isaac directly at kirengaisaac@gmail.com, WhatsApp +256 743 836 859, or drop your project requirements in the contact section!";
-      } else if (lower.includes('linux') || lower.includes('server') || lower.includes('ubuntu') || lower.includes('debian')) {
-        reply = "Kirenga has extensive experience in Ubuntu/Debian server hardening, UFW firewalls, SSH key authentication, and Docker containerization.";
-      } else if (lower.includes('price') || lower.includes('cost') || lower.includes('rate') || lower.includes('budget')) {
-        reply = "Pricing depends on your project scope. Check the pricing tier section on the portfolio or schedule a 30-min consultation via Calendly!";
-      } else if (lower.includes('android') || lower.includes('mobile') || lower.includes('kotlin')) {
-        reply = "Kirenga develops modern Android apps using Kotlin, Jetpack Compose, and Material 3 with robust architecture.";
-      } else if (typeof posts !== 'undefined' && posts.length > 0) {
-        const found = posts.find(p => p.title.toLowerCase().includes(lower) || p.content.toLowerCase().includes(lower));
-        if (found) {
-          reply = I found a relevant blog post: "". Check out the blog feed for full details!;
-        }
-      }
-      chat.innerHTML += '<div style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;">' + escapeHTML(reply) + '</div>';
-      chat.scrollTop = chat.scrollHeight;
-    }, 600);
-  }
-  window.toggleAiChat = toggleAiChat;
-  window.sendAiMessage = sendAiMessage;
-</script>
 <!-- Tawk.to Live Chat Integration -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
